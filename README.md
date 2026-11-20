@@ -21,12 +21,17 @@ python3 -m http.server 4173
 
 Then open http://localhost:4173.
 
+## Where the details came from
+
+The address, phone number, opening hours and Instagram link were copied from the
+café's Google Maps listing on 2026-11-19. They appear on every page (info strip,
+footer) and in the structured data in the `<head>` of both home pages, so update
+all of those together if they change.
+
 ## Still needed from the café
 
-Placeholders on the site are outlined in dashed red (`.tbc` in the HTML).
+Wrap any unconfirmed text in `<span class="tbc">` to outline it in dashed red.
 
-- Street address and a Google Maps link
-- Opening hours
-- Instagram handle
+- Confirmation that the Google listing details are current
 - Food menu, if there is one
 - Original image files (the current ones are cropped from phone screenshots)

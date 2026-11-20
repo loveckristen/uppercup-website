@@ -13,6 +13,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bowlby+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Café L'Uppercup",
+    "description": "Café à thème de boxe au centre-ville de Montréal.",
+    "telephone": "+1-514-774-7310",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "550 Avenue du Président-Kennedy",
+      "addressLocality": "Montréal",
+      "addressRegion": "QC",
+      "postalCode": "H3A 1L8",
+      "addressCountry": "CA"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 45.5053756, "longitude": -73.5713598 },
+    "openingHours": ["Mo-Fr 07:00-18:00", "Sa-Su 09:00-17:00"],
+    "sameAs": ["https://www.instagram.com/luppercup/"]
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -51,9 +71,9 @@
       <div class="wrap info__grid">
         <div class="info__item">
           <h2 class="display">Nous trouver</h2>
-          <p>Centre-ville de Montréal, près du métro McGill.</p>
-          <!-- À FAIRE : adresse complète + lien Google Maps -->
-          <p><span class="tbc">Adresse à confirmer</span></p>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+L%27Uppercup%2C+550+Av.+du+Pr%C3%A9sident-Kennedy%2C+Montr%C3%A9al">550, avenue du Président-Kennedy<br>Montréal (Québec) H3A 1L8</a></p>
+          <p>Au centre-ville, près du métro McGill.</p>
+          <p><a href="tel:+15147747310">514 774-7310</a></p>
         </div>
         <div class="info__item">
           <h2 class="display">Menu</h2>
@@ -62,8 +82,8 @@
         </div>
         <div class="info__item">
           <h2 class="display">Heures</h2>
-          <!-- À FAIRE : heures d'ouverture -->
-          <p><span class="tbc">Heures à confirmer</span></p>
+          <p>Lundi au vendredi<br>7 h à 18 h</p>
+          <p>Samedi et dimanche<br>9 h à 17 h</p>
         </div>
       </div>
     </section>
@@ -86,8 +106,7 @@
     <section class="wall">
       <div class="wrap">
         <h2 class="display">Du comptoir</h2>
-        <p class="wall__lede">Un aperçu de ce qu'on sert.</p>
-        <!-- À FAIRE : lien Instagram -->
+        <p class="wall__lede">Un aperçu de ce qu'on sert. La suite est sur <a href="https://www.instagram.com/luppercup/">Instagram, @luppercup</a>.</p>
         <div class="wall__grid">
           <img src="assets/img/matcha-pour.webp" width="1048" height="1299" loading="lazy" alt="Du matcha versé dans un verre de lait glacé">
           <img src="assets/img/latte-snow.webp" width="1048" height="1407" loading="lazy" alt="Un latté avec un cœur en mousse, tenu devant des arbustes enneigés">
@@ -104,16 +123,18 @@
     <div class="wrap foot__grid">
       <div>
         <p class="foot__brand">Café L'Uppercup</p>
-        <p class="foot__small">Centre-ville de Montréal</p>
+        <p class="foot__small"><a href="https://www.instagram.com/luppercup/">Instagram : @luppercup</a></p>
         <p class="foot__small">© 2026 Café L'Uppercup</p>
       </div>
       <div>
         <h2>Adresse</h2>
-        <p><span class="tbc">À confirmer</span></p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+L%27Uppercup%2C+550+Av.+du+Pr%C3%A9sident-Kennedy%2C+Montr%C3%A9al">550, avenue du Président-Kennedy<br>Montréal (Québec) H3A 1L8</a></p>
+        <p><a href="tel:+15147747310">514 774-7310</a></p>
       </div>
       <div>
         <h2>Heures</h2>
-        <p><span class="tbc">À confirmer</span></p>
+        <p>Lundi au vendredi : 7 h à 18 h</p>
+        <p>Samedi et dimanche : 9 h à 17 h</p>
       </div>
     </div>
   </footer>

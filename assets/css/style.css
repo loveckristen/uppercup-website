@@ -450,6 +450,21 @@ a {
   margin-bottom: 2rem;
 }
 
+.wall__lede a {
+  color: var(--yellow);
+  font-weight: 600;
+}
+
+.foot p + p {
+  margin-top: 0.25rem;
+}
+
+.info a,
+.foot a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 .wall__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
