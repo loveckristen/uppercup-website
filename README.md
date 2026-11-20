@@ -10,8 +10,24 @@ Plain static site: no build step, no dependencies.
 | --- | --- | --- |
 | Home | `index.html` | `en/index.html` |
 | Menu | `menu.html` | `en/menu.html` |
+| Contact | `contact.html` | `en/contact.html` |
 
 Styles are in `assets/css/style.css`; images are in `assets/img/`.
+
+## Contact form
+
+The form on the contact pages sends through [Web3Forms](https://web3forms.com),
+which emails each message to the café. `assets/js/contact.js` submits it without
+leaving the page; without JavaScript the form posts normally.
+
+To switch it on:
+
+1. Enter the café's email address at web3forms.com to receive an access key.
+2. Paste the key into the `access_key` hidden field in both `contact.html` and
+   `en/contact.html`.
+3. Delete the dashed-red "key missing" line in both files.
+
+The key is meant to be public, so it is safe to commit.
 
 ## Preview locally
 
@@ -32,6 +48,7 @@ all of those together if they change.
 
 Wrap any unconfirmed text in `<span class="tbc">` to outline it in dashed red.
 
+- A Web3Forms access key for the contact form (see above)
 - Confirmation that the Google listing details are current
 - Food menu, if there is one
 - Original image files (the current ones are cropped from phone screenshots)

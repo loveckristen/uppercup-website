@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nous écrire | Café L'Uppercup</title>
+  <meta name="description" content="Écrivez au Café L'Uppercup, au 550, avenue du Président-Kennedy à Montréal, ou appelez-nous au 514 774-7310.">
+  <link rel="alternate" hreflang="fr" href="contact.html">
+  <link rel="alternate" hreflang="en" href="en/contact.html">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bowlby+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="masthead">
+    <div class="wrap masthead__row">
+      <a class="wordmark" href="./"><span class="wordmark__pre">Café </span>L'Uppercup</a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="menu.html">Menu</a>
+        <a href="./#trouver">Nous trouver</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a class="nav__lang" href="en/contact.html" lang="en" hreflang="en" aria-label="English version">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="wrap page-head">
+      <h1 class="display">Nous écrire</h1>
+      <p>Une question ou une demande ? Écrivez-nous et on vous répond par courriel.</p>
+    </div>
+
+    <div class="wrap contact-layout">
+      <form class="form panel" action="https://api.web3forms.com/submit" method="POST" data-contact-form
+            data-sending="Envoi en cours…"
+            data-sent="Message envoyé. On vous répond par courriel dès que possible."
+            data-failed="Le message n'est pas parti. Réessayez dans un instant, ou appelez-nous au 514 774-7310."
+            data-unset="Le formulaire n'est pas encore activé. Appelez-nous au 514 774-7310 ou écrivez-nous sur Instagram.">
+        <!-- À FAIRE : coller la clé d'accès Web3Forms ici (la même dans en/contact.html), puis retirer la ligne .tbc plus bas -->
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="subject" value="Nouveau message du site web">
+        <input type="hidden" name="from_name" value="Site web L'Uppercup">
+        <input type="checkbox" name="botcheck" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="field">
+          <label for="nom">Votre nom</label>
+          <input id="nom" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="courriel">Votre courriel</label>
+          <input id="courriel" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="message">Votre message</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+
+        <p class="form__note">Votre nom et votre courriel servent seulement à vous répondre. Le message passe par notre fournisseur de formulaires, Web3Forms.</p>
+        <p><span class="tbc">Formulaire à activer : clé Web3Forms manquante</span></p>
+        <button class="btn" type="submit">Envoyer le message</button>
+        <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="panel panel--yellow visit">
+        <h2 class="display">Ou passez nous voir</h2>
+        <h3>Adresse</h3>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+L%27Uppercup%2C+550+Av.+du+Pr%C3%A9sident-Kennedy%2C+Montr%C3%A9al">550, avenue du Président-Kennedy<br>Montréal (Québec) H3A 1L8</a></p>
+        <h3>Téléphone</h3>
+        <p><a href="tel:+15147747310">514 774-7310</a></p>
+        <h3>Heures</h3>
+        <p>Lundi au vendredi : 7 h à 18 h<br>Samedi et dimanche : 9 h à 17 h</p>
+        <h3>Instagram</h3>
+        <p><a href="https://www.instagram.com/luppercup/">@luppercup</a></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div>
+        <p class="foot__brand">Café L'Uppercup</p>
+        <p class="foot__small"><a href="https://www.instagram.com/luppercup/">Instagram : @luppercup</a></p>
+        <p class="foot__small"><a href="contact.html">Nous écrire</a></p>
+        <p class="foot__small">© 2026 Café L'Uppercup</p>
+      </div>
+      <div>
+        <h2>Adresse</h2>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+L%27Uppercup%2C+550+Av.+du+Pr%C3%A9sident-Kennedy%2C+Montr%C3%A9al">550, avenue du Président-Kennedy<br>Montréal (Québec) H3A 1L8</a></p>
+        <p><a href="tel:+15147747310">514 774-7310</a></p>
+      </div>
+      <div>
+        <h2>Heures</h2>
+        <p>Lundi au vendredi : 7 h à 18 h</p>
+        <p>Samedi et dimanche : 9 h à 17 h</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
