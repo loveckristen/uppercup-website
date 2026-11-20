@@ -10,22 +10,23 @@ Plain static site: no build step, no dependencies.
 | --- | --- | --- |
 | Home | `index.html` | `en/index.html` |
 | Menu | `menu.html` | `en/menu.html` |
+| Catering | `traiteur.html` | `en/catering.html` |
 | Contact | `contact.html` | `en/contact.html` |
 
 Styles are in `assets/css/style.css`; images are in `assets/img/`.
 
-## Contact form
+## Contact and catering forms
 
-The form on the contact pages sends through [Web3Forms](https://web3forms.com),
+The forms on the contact and catering pages send through [Web3Forms](https://web3forms.com),
 which emails each message to the café. `assets/js/contact.js` submits it without
 leaving the page; without JavaScript the form posts normally.
 
 To switch it on:
 
 1. Enter the café's email address at web3forms.com to receive an access key.
-2. Paste the key into the `access_key` hidden field in both `contact.html` and
-   `en/contact.html`.
-3. Delete the dashed-red "key missing" line in both files.
+2. Paste the key into the `access_key` hidden field in `contact.html`,
+   `traiteur.html`, `en/contact.html` and `en/catering.html`.
+3. Delete the dashed-red "key missing" line in each of those files.
 
 The key is meant to be public, so it is safe to commit.
 
@@ -48,7 +49,10 @@ all of those together if they change.
 
 Wrap any unconfirmed text in `<span class="tbc">` to outline it in dashed red.
 
-- A Web3Forms access key for the contact form (see above)
+- A Web3Forms access key for the contact and catering forms (see above)
+- Catering packages, à la carte items and prices
+- Confirmation that the café may use the seating photo (`assets/img/seating.webp`),
+  which came from its Google Maps listing
 - Confirmation that the Google listing details are current
 - Food menu, if there is one
 - Original image files (the current ones are cropped from phone screenshots)

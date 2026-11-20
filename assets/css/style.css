@@ -144,6 +144,7 @@ a {
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: clamp(0.9rem, 3vw, 2rem);
   font-weight: 600;
@@ -736,5 +737,45 @@ a {
 @media (min-width: 900px) {
   .contact-layout {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+/* ---------- Catering page ---------- */
+
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+.shot {
+  margin: 0;
+  border: var(--rule) solid var(--ink);
+}
+
+.shot img {
+  width: 100%;
+}
+
+.field-row {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.field__hint {
+  font-weight: 400;
+}
+
+.packages h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.packages p + p {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 560px) {
+  .field-row {
+    grid-template-columns: 1fr 1fr;
   }
 }

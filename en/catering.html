@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catering | Café L'Uppercup</title>
+  <meta name="description" content="Catering from Café L'Uppercup for meetings, offices and events in Montréal. Send us your request.">
+  <link rel="alternate" hreflang="fr" href="../traiteur.html">
+  <link rel="alternate" hreflang="en" href="catering.html">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bowlby+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead__row">
+      <a class="wordmark" href="./"><span class="wordmark__pre">Café </span>L'Uppercup</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="menu.html">Menu</a>
+        <a href="catering.html" aria-current="page">Catering</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav__lang" href="../traiteur.html" lang="fr" hreflang="fr" aria-label="Version française">FR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap page-head">
+      <h1 class="display">Catering</h1>
+      <p>Catering for your meetings, your office or your events. Tell us the date, the number of people and what you have in mind, and we'll reply with a proposal.</p>
+    </div>
+
+    <div class="wrap contact-layout">
+      <form class="form panel" action="https://api.web3forms.com/submit" method="POST" data-contact-form
+            data-sending="Sending…"
+            data-sent="Request sent. We'll reply by email with a proposal."
+            data-failed="The request didn't go through. Try again in a moment, or call us at 514 774-7310."
+            data-unset="The form isn't switched on yet. Call us at 514 774-7310 or message us on Instagram.">
+        <!-- TODO: paste the Web3Forms access key here (same key as contact.html), then remove the .tbc line below -->
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="subject" value="Catering request (website)">
+        <input type="hidden" name="from_name" value="L'Uppercup website">
+        <input type="checkbox" name="botcheck" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="date">Event date <span class="field__hint">(optional)</span></label>
+            <input id="date" name="event_date" type="date">
+          </div>
+          <div class="field">
+            <label for="guests">Number of people <span class="field__hint">(optional)</span></label>
+            <input id="guests" name="number_of_people" type="number" min="1" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">What you need</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+
+        <p class="form__note">We use your name and email only to reply to you. Messages are delivered by our form provider, Web3Forms.</p>
+        <p><span class="tbc">Form not active yet: Web3Forms key missing</span></p>
+        <button class="btn" type="submit">Send request</button>
+        <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="stack">
+        <figure class="shot">
+          <img src="../assets/img/seating.webp" width="1200" height="1600" alt="Black tables with yellow and orange chairs by the café's front window, looking out on the street">
+        </figure>
+        <!-- TODO: catering packages, à la carte items and prices -->
+        <section class="panel panel--yellow packages">
+          <h2 class="display">Packages and prices</h2>
+          <p><span class="tbc">Packages and prices to be confirmed</span></p>
+          <p>Until then, write to us or call <a href="tel:+15147747310">514 774-7310</a> for a quote.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div>
+        <p class="foot__brand">Café L'Uppercup</p>
+        <p class="foot__small"><a href="https://www.instagram.com/luppercup/">Instagram: @luppercup</a></p>
+        <p class="foot__small"><a href="catering.html">Catering</a></p>
+        <p class="foot__small"><a href="contact.html">Write to us</a></p>
+        <p class="foot__small">© 2026 Café L'Uppercup</p>
+      </div>
+      <div>
+        <h2>Address</h2>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+L%27Uppercup%2C+550+Av.+du+Pr%C3%A9sident-Kennedy%2C+Montr%C3%A9al">550 Avenue du Président-Kennedy<br>Montréal, QC H3A 1L8</a></p>
+        <p><a href="tel:+15147747310">514 774-7310</a></p>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <p>Monday to Friday: 7 am to 6 pm</p>
+        <p>Saturday and Sunday: 9 am to 5 pm</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
