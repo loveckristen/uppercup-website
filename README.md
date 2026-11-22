@@ -15,6 +15,9 @@ Plain static site: no build step, no dependencies.
 
 Styles are in `assets/css/style.css`; images are in `assets/img/`.
 
+Every page links the stylesheet as `style.css?v=N`. Raise the number on all eight
+pages whenever the stylesheet changes, so returning visitors don't keep an old copy.
+
 ## Contact and catering forms
 
 The forms on the contact and catering pages send through [Web3Forms](https://web3forms.com),
@@ -40,8 +43,8 @@ Then open http://localhost:4173.
 
 ## Where the details came from
 
-The address, phone number, opening hours and Instagram link were copied from the
-café's Google Maps listing on 2026-11-19. They appear on every page (info strip,
+The address, phone number and opening hours were copied from the café's Google Maps
+listing on 2026-11-19. The Instagram account is @cafeluppercup. They appear on every page (info strip,
 footer) and in the structured data in the `<head>` of both home pages, so update
 all of those together if they change.
 
@@ -54,5 +57,7 @@ Wrap any unconfirmed text in `<span class="tbc">` to outline it in dashed red.
 - Confirmation that the café may use the seating photo (`assets/img/seating.webp`),
   which came from its Google Maps listing
 - Confirmation that the Google listing details are current
+- Links to the Instagram posts the photo wall should point to (each photo opens the
+  profile for now), and those posts' images if they should replace the current ones
 - Food menu, if there is one
 - Original image files (the current ones are cropped from phone screenshots)
