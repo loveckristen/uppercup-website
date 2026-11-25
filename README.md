@@ -41,6 +41,13 @@ python3 -m http.server 4173
 
 Then open http://localhost:4173.
 
+## Photo wall
+
+The six photos under "Du comptoir" / "From the counter" on the home pages are taken from
+posts on the café's Instagram, and each one links to its post. To change one, save the
+new image in `assets/img/` and update the tile's image, link and label in both
+`index.html` and `en/index.html`.
+
 ## Where the details came from
 
 The address, phone number and opening hours were copied from the café's Google Maps
@@ -57,7 +64,6 @@ Wrap any unconfirmed text in `<span class="tbc">` to outline it in dashed red.
 - Confirmation that the café may use the seating photo (`assets/img/seating.webp`),
   which came from its Google Maps listing
 - Confirmation that the Google listing details are current
-- Links to the Instagram posts the photo wall should point to (each photo opens the
-  profile for now), and those posts' images if they should replace the current ones
 - Food menu, if there is one
-- Original image files (the current ones are cropped from phone screenshots)
+- Original image files (apart from the photo wall, the current ones are cropped from
+  phone screenshots)
