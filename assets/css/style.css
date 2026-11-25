@@ -778,7 +778,7 @@ a {
   }
 }
 
-/* ---------- Game Day page ---------- */
+/* ---------- Stacked panels and framed media (contact and Game Day pages) ---------- */
 
 .stack {
   display: grid;
@@ -790,12 +790,22 @@ a {
   border: var(--rule) solid var(--ink);
 }
 
+.shot a {
+  display: block;
+}
+
+.shot img,
 .shot video {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.shot video {
   background: var(--ink);
 }
+
+/* ---------- Game Day page ---------- */
 
 .gameday h2 {
   font-size: 1.75rem;
