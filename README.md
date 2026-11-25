@@ -10,7 +10,7 @@ Plain static site: no build step, no dependencies.
 | --- | --- | --- |
 | Home | `index.html` | `en/index.html` |
 | Menu | `menu.html` | `en/menu.html` |
-| Catering | `traiteur.html` | `en/catering.html` |
+| Game Day | `journee-jeux.html` | `en/game-day.html` |
 | Contact | `contact.html` | `en/contact.html` |
 
 Styles are in `assets/css/style.css`; images are in `assets/img/`.
@@ -18,18 +18,18 @@ Styles are in `assets/css/style.css`; images are in `assets/img/`.
 Every page links the stylesheet as `style.css?v=N`. Raise the number on all eight
 pages whenever the stylesheet changes, so returning visitors don't keep an old copy.
 
-## Contact and catering forms
+## Contact form
 
-The forms on the contact and catering pages send through [Web3Forms](https://web3forms.com),
+The form on the contact pages sends through [Web3Forms](https://web3forms.com),
 which emails each message to the café. `assets/js/contact.js` submits it without
 leaving the page; without JavaScript the form posts normally.
 
 To switch it on:
 
 1. Enter the café's email address at web3forms.com to receive an access key.
-2. Paste the key into the `access_key` hidden field in `contact.html`,
-   `traiteur.html`, `en/contact.html` and `en/catering.html`.
-3. Delete the dashed-red "key missing" line in each of those files.
+2. Paste the key into the `access_key` hidden field in `contact.html` and
+   `en/contact.html`.
+3. Delete the dashed-red "key missing" line in both files.
 
 The key is meant to be public, so it is safe to commit.
 
@@ -41,12 +41,30 @@ python3 -m http.server 4173
 
 Then open http://localhost:4173.
 
+This simple server can't send part of a file, which Safari and every iPhone or iPad
+browser need in order to play the Game Day video. The video still plays in Chrome and
+Firefox on a computer, and on any real web host.
+
 ## Photo wall
 
 The six photos under "Du comptoir" / "From the counter" on the home pages are taken from
 posts on the café's Instagram, and each one links to its post. To change one, save the
 new image in `assets/img/` and update the tile's image, link and label in both
 `index.html` and `en/index.html`.
+
+## Game Day
+
+The Game Day pages say the next date is coming soon and point to Instagram. The "last
+time" details (price, games, time slots, booking by e-transfer) come from the café's
+sign-up form for the November 14, 2026 edition. When a new date is set, replace the
+yellow panel's text and button in `journee-jeux.html` and `en/game-day.html` with the
+date and the sign-up link, and update the details if they changed.
+
+The video (`assets/video/game-day.mp4`) is the café's Instagram reel announcing that
+edition, cut just before its closing card with the November 14 date so it doesn't
+advertise a past event. It starts on its own, muted and looping; visitors
+turn the sound on with the player's controls. It stays paused for visitors whose device
+asks for reduced motion.
 
 ## Where the details came from
 
@@ -59,10 +77,8 @@ all of those together if they change.
 
 Wrap any unconfirmed text in `<span class="tbc">` to outline it in dashed red.
 
-- A Web3Forms access key for the contact and catering forms (see above)
-- Catering packages, à la carte items and prices
-- Confirmation that the café may use the seating photo (`assets/img/seating.webp`),
-  which came from its Google Maps listing
+- A Web3Forms access key for the contact form (see above)
+- The date of the next Game Day and its sign-up link (see Game Day below)
 - Confirmation that the Google listing details are current
 - Food menu, if there is one
 - Original image files (apart from the photo wall, the current ones are cropped from

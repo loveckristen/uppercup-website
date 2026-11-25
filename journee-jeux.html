@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journée jeux | Café L'Uppercup</title>
+  <meta name="description" content="Journée jeux au Café L'Uppercup : un après-midi de jeux de société au centre-ville de Montréal, café compris. Prochaine date à venir.">
+  <link rel="alternate" hreflang="fr" href="journee-jeux.html">
+  <link rel="alternate" hreflang="en" href="en/game-day.html">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bowlby+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="masthead">
+    <div class="wrap masthead__row">
+      <a class="wordmark" href="./"><span class="wordmark__pre">Café </span>L'Uppercup</a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="menu.html">Menu</a>
+        <a href="journee-jeux.html" aria-current="page">Journée jeux</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav__lang" href="en/game-day.html" lang="en" hreflang="en" aria-label="English version">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="wrap page-head">
+      <h1 class="display">Journée jeux</h1>
+      <p>Un après-midi de jeux de société au café&nbsp;: on sort Uno, Monopoly Deal et bien d'autres, et le café est compris.</p>
+    </div>
+
+    <div class="wrap contact-layout">
+      <div class="stack">
+        <!-- À FAIRE : quand la prochaine date est connue, la mettre ici avec le lien d'inscription -->
+        <section class="panel panel--yellow gameday">
+          <h2 class="display">Prochaine date à venir</h2>
+          <p>La date de la prochaine Journée jeux n'est pas encore fixée. On l'annonce sur Instagram&nbsp;: suivez-nous pour ne pas la manquer.</p>
+          <a class="btn" href="https://www.instagram.com/cafeluppercup/">Suivre sur Instagram</a>
+          <p>Une question&nbsp;? Appelez au <a href="tel:+15147747310">514 774-7310</a> ou <a href="contact.html">écrivez-nous</a>.</p>
+        </section>
+
+        <section class="panel gameday">
+          <h2 class="display">La dernière fois</h2>
+          <p>Voici comment s'est passée la dernière édition, le 14 novembre. La prochaine pourrait changer.</p>
+          <dl class="facts">
+            <dt>Prix</dt>
+            <dd>12&nbsp;$ par personne, taxes comprises, avec un café</dd>
+            <dt>Jeux</dt>
+            <dd>Uno, Monopoly Deal et bien d'autres</dd>
+            <dt>Horaire</dt>
+            <dd>Deux rounds au choix&nbsp;: 13&nbsp;h à 15&nbsp;h ou 15&nbsp;h à 17&nbsp;h</dd>
+            <dt>Réservation</dt>
+            <dd>Places réservées à l'avance et confirmées par virement Interac</dd>
+          </dl>
+        </section>
+      </div>
+
+      <figure class="shot">
+        <video controls autoplay muted loop playsinline poster="assets/img/game-day.webp" width="720" height="1280" aria-label="Vidéo de la dernière Journée jeux : des parties de Uno au café">
+          <source src="assets/video/game-day.mp4" type="video/mp4">
+          <a href="https://www.instagram.com/reel/Dfm1lHlMdDZ/">Voir la vidéo sur Instagram</a>
+        </video>
+        <script>
+          // Mouvement réduit demandé : la vidéo attend qu'on appuie sur lecture.
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const video = document.querySelector(".shot video");
+            video.removeAttribute("autoplay");
+            video.pause();
+          }
+        </script>
+      </figure>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div>
+        <p class="foot__brand">Café L'Uppercup</p>
+        <p class="foot__small"><a href="https://www.instagram.com/cafeluppercup/" translate="no">Instagram : @cafeluppercup</a></p>
+        <p class="foot__small"><a href="journee-jeux.html">Journée jeux</a></p>
+        <p class="foot__small"><a href="contact.html">Nous écrire</a></p>
+        <p class="foot__small">© 2026 Café L'Uppercup</p>
+      </div>
+      <div>
+        <h2>Adresse</h2>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+L%27Uppercup%2C+550+Av.+du+Pr%C3%A9sident-Kennedy%2C+Montr%C3%A9al">550, avenue du Président-Kennedy<br>Montréal (Québec) H3A 1L8</a></p>
+        <p><a href="tel:+15147747310">514 774-7310</a></p>
+      </div>
+      <div>
+        <h2>Heures</h2>
+        <p>Lundi au vendredi : 7 h à 18 h</p>
+        <p>Samedi et dimanche : 9 h à 17 h</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

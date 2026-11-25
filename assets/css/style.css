@@ -783,7 +783,7 @@ a {
   }
 }
 
-/* ---------- Catering page ---------- */
+/* ---------- Game Day page ---------- */
 
 .stack {
   display: grid;
@@ -795,30 +795,40 @@ a {
   border: var(--rule) solid var(--ink);
 }
 
-.shot img {
+.shot video {
+  display: block;
   width: 100%;
+  height: auto;
+  background: var(--ink);
 }
 
-.field-row {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.field__hint {
-  font-weight: 400;
-}
-
-.packages h2 {
+.gameday h2 {
   font-size: 1.75rem;
   margin-bottom: 0.75rem;
 }
 
-.packages p + p {
+.gameday p + p {
   margin-top: 0.75rem;
 }
 
-@media (min-width: 560px) {
-  .field-row {
-    grid-template-columns: 1fr 1fr;
-  }
+.gameday .btn {
+  margin-block: 1.25rem 0.5rem;
+}
+
+.gameday a:not(.btn) {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.gameday a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+.facts dt {
+  margin-top: 1.25rem;
+  font-weight: 700;
+}
+
+.facts dd {
+  margin: 0.15rem 0 0;
 }
