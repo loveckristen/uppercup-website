@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bowlby+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=11">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -92,9 +92,25 @@
 
     <section class="about">
       <div class="wrap about__grid">
-        <div class="strip">
-          <img src="assets/img/boxer-her.webp" width="1048" height="1048" loading="lazy" alt="Illustration de bande dessinée : une boxeuse au bandeau L'Uppercup lance un crochet">
-          <img src="assets/img/boxer-him.webp" width="1048" height="1048" loading="lazy" alt="Illustration de bande dessinée : un homme ouvre sa chemise sur un t-shirt Boxe Office">
+        <div class="about__people">
+          <div class="strip">
+            <button type="button" class="strip__panel" data-owner="lily" aria-controls="owners" aria-expanded="false" aria-label="Rencontrer Lily"><img src="assets/img/boxer-her.webp" width="1048" height="1048" loading="lazy" alt="Illustration de bande dessinée : une boxeuse au bandeau L'Uppercup lance un crochet"></button>
+            <button type="button" class="strip__panel" data-owner="normand" aria-controls="owners" aria-expanded="false" aria-label="Rencontrer Normand"><img src="assets/img/boxer-him.webp" width="1048" height="1048" loading="lazy" alt="Illustration de bande dessinée : un homme ouvre sa chemise sur un t-shirt Boxe Office"></button>
+          </div>
+          <div class="owners" id="owners" hidden data-active="">
+            <button type="button" class="owners__close" aria-label="Fermer">×</button>
+            <div class="owners__card" data-owner="lily">
+              <h3 class="owners__name display">Lily</h3>
+              <p class="owners__role">Copropriétaire</p>
+              <p>Texte temporaire. Lily tient le comptoir et connaît la commande de chaque habitué.</p>
+            </div>
+            <div class="owners__card" data-owner="normand">
+              <h3 class="owners__name display">Normand</h3>
+              <p class="owners__role">Copropriétaire et entraîneur de boxe</p>
+              <p>Texte temporaire. Quand il n'est pas derrière la machine, Normand entraîne à Boxe Office.</p>
+              <a class="owners__link" href="https://www.boxeoffice.com/" target="_blank" rel="noopener">S'entraîner avec Normand à Boxe Office →</a>
+            </div>
+          </div>
         </div>
         <div class="about__text">
           <h2 class="display">Dans notre coin</h2>

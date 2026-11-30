@@ -431,8 +431,29 @@ a {
   object-fit: cover;
 }
 
-.strip img:last-child {
+.strip > :last-child {
   margin-top: 18%;
+}
+
+/* Each panel is a button that opens its owner's intro (see .owners). */
+.strip__panel {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.strip__panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.strip__panel:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
 }
 
 /* The two boxer panels swing into the frame when they scroll into view:
@@ -443,12 +464,12 @@ a {
     opacity: 0;
   }
 
-  .strip.is-in img:first-child {
+  .strip.is-in > :first-child img {
     animation: hook-in 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) both;
     transform-origin: 0% 100%;
   }
 
-  .strip.is-in img:last-child {
+  .strip.is-in > :last-child img {
     animation: slam-up 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.25s both;
     transform-origin: 50% 100%;
   }
@@ -484,12 +505,135 @@ a {
       transition: transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1);
     }
 
-    .strip img:first-child:hover {
+    .strip > :first-child:hover img {
       transform: translateX(-4px) rotate(-3deg) scale(1.03);
     }
 
-    .strip img:last-child:hover {
+    .strip > :last-child:hover img {
       transform: translateY(-6px) rotate(2deg) scale(1.03);
+    }
+  }
+}
+
+/* The owners' speech bubble: opens under the strip when a panel is
+   clicked (home.js); its tail points at whoever is speaking. */
+.owners {
+  position: relative;
+  margin-top: 30px;
+  padding: 1.25rem 3rem 1.35rem 1.5rem;
+  border: var(--rule) solid var(--ink);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 6px 6px 0 var(--yellow);
+}
+
+.owners[hidden] {
+  display: none;
+}
+
+.owners::before,
+.owners::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  transform: translateX(-50%);
+  border-style: solid;
+  border-color: transparent;
+}
+
+.owners::before {
+  bottom: 100%;
+  border-width: 0 16px 22px;
+  border-bottom-color: var(--ink);
+}
+
+.owners::after {
+  bottom: calc(100% - 6px);
+  border-width: 0 11px 16px;
+  border-bottom-color: var(--paper);
+}
+
+.owners[data-active="normand"]::before,
+.owners[data-active="normand"]::after {
+  left: 75%;
+}
+
+.owners__card {
+  display: none;
+}
+
+.owners[data-active="lily"] .owners__card[data-owner="lily"],
+.owners[data-active="normand"] .owners__card[data-owner="normand"] {
+  display: block;
+}
+
+.owners__name {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  line-height: 1.1;
+}
+
+.owners__role {
+  margin: 0.2rem 0 0.6rem;
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.owners__card p:last-of-type {
+  margin-bottom: 0;
+}
+
+.owners__link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 3px;
+}
+
+.owners__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 700 1.6rem/1 var(--text);
+  cursor: pointer;
+}
+
+.owners__close:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .owners:not([hidden]) {
+    animation: bubble-pop 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
+    transform-origin: 25% 0;
+  }
+
+  .owners[data-active="normand"] {
+    transform-origin: 75% 0;
+  }
+
+  @keyframes bubble-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 }
