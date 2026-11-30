@@ -837,6 +837,21 @@ a {
   .contact-layout {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   }
+
+  /* Game Day: the video runs exactly as tall as the two panels beside it.
+     It's taken out of the flow so only the panels set the row's height,
+     then fills the frame, trimming its sides as needed. */
+  .shot--fill {
+    position: relative;
+    align-self: stretch;
+  }
+
+  .shot.shot--fill video {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 /* ---------- Stacked panels and framed media (contact and Game Day pages) ---------- */
