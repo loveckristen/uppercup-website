@@ -129,8 +129,28 @@ a {
     display: none;
   }
 
+  /* On a phone the page links get their own row, and the language button
+     moves up beside the wordmark so the four links fit on one line. */
+  .masthead__row {
+    position: relative;
+  }
+
   .nav {
+    flex-basis: 100%;
+    gap: clamp(0.7rem, 3.5vw, 1.25rem);
     font-size: 0.9375rem;
+  }
+
+  .nav .nav__lang {
+    position: absolute;
+    top: 0.35rem;
+    right: var(--gutter);
+  }
+}
+
+@media (max-width: 359px) {
+  .nav {
+    font-size: 0.875rem;
   }
 }
 
@@ -634,7 +654,9 @@ a {
 
 .menu-head h1,
 .page-head h1 {
-  font-size: clamp(3rem, 9vw, 5.5rem);
+  /* The 12.5vw cap only kicks in on the smallest phones, so a long title
+     like "Spécialités" still fits on one line. */
+  font-size: min(clamp(3rem, 9vw, 5.5rem), 12.5vw);
 }
 
 .menu-head p,
@@ -912,4 +934,47 @@ a {
 
 .facts dd {
   margin: 0.15rem 0 0;
+}
+
+/* ---------- Specialties page ---------- */
+
+.specialty h2 {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+.specialty__tag {
+  margin-top: 0.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.specialty p + p {
+  margin-top: 0.75rem;
+}
+
+.specialty .btn {
+  margin-top: 1.5rem;
+}
+
+/* Instagram's embed.js swaps the blockquote for an iframe and sizes it;
+   until then (or without JS) the link inside shows on its own. */
+.reel {
+  align-self: start;
+}
+
+.reel .instagram-media {
+  margin: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 540px !important;
+  border: var(--rule) solid var(--ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.reel blockquote.instagram-media {
+  padding: 1.5rem;
+  background: var(--yellow);
+  font-weight: 700;
 }
