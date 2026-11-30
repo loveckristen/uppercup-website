@@ -95,6 +95,5 @@ Wrap any unconfirmed text in `<span class="tbc">` to outline it in dashed red.
 - The date of the next Game Day and its sign-up link (see Game Day below)
 - Confirmation that the Google listing details are current
 - Food menu, if there is one
-- Sugar Ray protein: the reel's caption says 20 g, but the text on the video says 25 g
 - Original image files (apart from the photo wall, the current ones are cropped from
   phone screenshots)
