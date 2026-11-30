@@ -21,3 +21,47 @@
 
   observer.observe(strip);
 })();
+
+// Clicking a boxer panel opens that owner's intro in the speech bubble below
+// the strip (.owners in style.css). Same panel again, ×, or Escape closes it.
+(function () {
+  var bubble = document.getElementById('owners');
+  var panels = document.querySelectorAll('.strip__panel[data-owner]');
+  if (!bubble || !panels.length) return;
+
+  var opener = null;
+
+  function setExpanded(active) {
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].setAttribute('aria-expanded', panels[i] === active ? 'true' : 'false');
+    }
+  }
+
+  function open(panel) {
+    bubble.setAttribute('data-active', panel.getAttribute('data-owner'));
+    bubble.hidden = false;
+    setExpanded(panel);
+    opener = panel;
+  }
+
+  function close() {
+    bubble.hidden = true;
+    bubble.setAttribute('data-active', '');
+    setExpanded(null);
+    if (opener) opener.focus();
+    opener = null;
+  }
+
+  for (var i = 0; i < panels.length; i++) {
+    panels[i].addEventListener('click', function () {
+      if (!bubble.hidden && opener === this) close();
+      else open(this);
+    });
+  }
+
+  bubble.querySelector('.owners__close').addEventListener('click', close);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !bubble.hidden) close();
+  });
+})();
