@@ -13,11 +13,12 @@ Plain static site: no build step, no dependencies.
 | Specialties | `specialites.html` | `en/specialties.html` |
 | Game Day | `journee-jeux.html` | `en/game-day.html` |
 | Loyalty | `fidelite.html` | `en/loyalty.html` |
+| Uppertoons | `uppertoons.html` | `en/uppertoons.html` |
 | Contact | `contact.html` | `en/contact.html` |
 
 Styles are in `assets/css/style.css`; images are in `assets/img/`.
 
-Every page links the stylesheet as `style.css?v=N`. Raise the number on all twelve
+Every page links the stylesheet as `style.css?v=N`. Raise the number on all fourteen
 pages whenever the stylesheet changes, so returning visitors don't keep an old copy.
 
 ## Contact form

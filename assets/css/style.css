@@ -128,10 +128,13 @@ a {
   .wordmark__pre {
     display: none;
   }
+}
 
-  /* On a phone the page links get their own row, and the language button
-     moves up beside the wordmark to leave them the full width. Five links
-     don't fit on one line at phone width, so they wrap to a tight second row. */
+/* Below the width where the wordmark, six links and the language button fit
+   on one line, the page links get their own row and the language button
+   moves up beside the wordmark. On phones the links wrap to a tight second
+   row. */
+@media (max-width: 959px) {
   .masthead__row {
     position: relative;
   }
