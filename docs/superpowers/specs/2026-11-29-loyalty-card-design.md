@@ -15,7 +15,9 @@ demo of how it fills up.
 - Reach 19 → a free boxing class **or** a free fitness class, both at
   Boxe Office: https://www.boxeoffice.com/ (new tab).
 - Cards are collected at the counter.
-- The poster's card print "20 = 1 cours gratuit" is wrong; 19 is correct.
+- 19 stamps earn the class; like the 10th-coffee reward, the card shows the
+  reward as the next spot, so the card has 20 stamps with the 20th marked "K.O."
+  (owner update, 2026-11-30).
   There is no café "open gym"; that line from the poster is dropped.
 
 ## Goals
@@ -45,16 +47,16 @@ demo of how it fills up.
    the homepage owner bubbles; accessible; degrades to static content.
 2. CSS-only radio trick. Can't fill "up to" a stamp or trigger the K.O.
    moment cleanly; weak with screen readers.
-3. Canvas / animation library. Heavy for 19 circles, inaccessible, and the site
+3. Canvas / animation library. Heavy for 20 circles, inaccessible, and the site
    has no dependencies.
 
 ## Page content (top to bottom)
 
 - `h1` "Carte de fidélité" / "Loyalty card"; lead line "Votre café peut vous
   mener plus loin…" / "Your coffee can take you further…".
-- **Stamp card:** yellow card, thick ink border, 19 round stamps numbered
-  01–19 in rows. Stamp 10 is marked with a cup and "Offert" / "Free";
-  stamp 19 is a starburst marked "K.O.".
+- **Stamp card:** yellow card, thick ink border, 20 round stamps numbered
+  01–20 in rows. Stamp 10 is marked with a cup and "Offert" / "Free";
+  stamp 20 is a starburst marked "K.O.".
 - **Rewards list** under the card:
   - ☕ "9 cafés → le 10e est offert" / "9 coffees → your 10th is free"
   - 🥊 "19 → BOUM ! Un cours de boxe ou de mise en forme gratuit chez
@@ -71,10 +73,10 @@ demo of how it fills up.
   comic "pow" on the tapped stamp.
 - Tap the highest filled stamp again → count becomes *n − 1* (undo).
 - Count ≥ 10 → the coffee reward lights up (yellow highlight + "Gagné !" /
-  "Earned!"). Count reaches 19 → "K.O. !" burst over the card and the
+  "Earned!"). Count reaches 20 → "K.O. !" burst over the card and the
   Boxe Office reward lights up.
 - "Recommencer" / "Start over" button (shown once count > 0) resets to 0.
-- A polite live region announces "7 tampons sur 19" / "7 of 19 stamps",
+- A polite live region announces "7 tampons sur 20" / "7 of 20 stamps",
   plus the reward when one is reached.
 - Nothing is stored; reload resets.
 - `prefers-reduced-motion`: no pow/burst animation; states still change.

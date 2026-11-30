@@ -1,6 +1,6 @@
 // Loyalty card demo (fidelite.html / en/loyalty.html): tapping stamp N fills
 // stamps 1..N; tapping the last filled stamp again takes one back. Rewards
-// light up at 10 and 19. Nothing is saved: the real card is at the counter.
+// light up at 10 and at the last (K.O.) stamp. Nothing is saved: the real card is at the counter.
 // Wording comes from data- attributes on the section, so this file has no
 // French or English text of its own.
 (function () {
@@ -11,6 +11,7 @@
   var rewards = card.querySelectorAll('.reward[data-at]');
   var status = card.querySelector('.loyalty__status');
   var reset = card.querySelector('.loyalty__reset');
+  var last = stamps.length; // the K.O. stamp
   var count = 0;
 
   function setCount(next, tapped) {
@@ -25,7 +26,7 @@
     for (var j = 0; j < rewards.length; j++) {
       rewards[j].classList.toggle('is-won', count >= Number(rewards[j].getAttribute('data-at')));
     }
-    card.classList.toggle('is-ko', count >= 19);
+    card.classList.toggle('is-ko', count >= last);
     reset.hidden = count === 0;
 
     // data-status-one (optional) is the singular, used for 0 and 1 in French.
@@ -33,7 +34,7 @@
     var message = template.replace('{n}', count);
     var won = [];
     if (prev < 10 && count >= 10) won.push(card.getAttribute('data-won-10'));
-    if (prev < 19 && count >= 19) won.push(card.getAttribute('data-won-19'));
+    if (prev < last && count >= last) won.push(card.getAttribute('data-won-ko'));
     if (won.length) message += '. ' + won.join(' ');
     status.textContent = message;
 
