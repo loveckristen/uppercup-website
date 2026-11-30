@@ -1204,17 +1204,33 @@ a {
   color: var(--paper);
 }
 
-/* The 19th stamp is the knockout: a red starburst instead of a circle. */
+/* The 19th stamp is the knockout: a starburst instead of a circle. The burst
+   is drawn on ::before so the button itself isn't clipped and its focus ring
+   still shows. */
 .stamp--ko {
+  position: relative;
+  isolation: isolate;
   border: 0;
   border-radius: 0;
+  background: none;
+}
+
+.stamp--ko::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--yellow-deep);
   clip-path: polygon(50% 0, 61% 26%, 90% 10%, 76% 39%, 100% 50%, 76% 61%, 90% 90%, 61% 74%, 50% 100%, 39% 74%, 10% 90%, 24% 61%, 0 50%, 24% 39%, 10% 10%, 39% 26%);
 }
 
 .stamp--ko.is-on {
-  background: var(--red);
+  background: none;
   color: var(--paper);
+}
+
+.stamp--ko.is-on::before {
+  background: var(--red);
 }
 
 .stamp:focus-visible {

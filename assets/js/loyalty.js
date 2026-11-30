@@ -28,9 +28,13 @@
     card.classList.toggle('is-ko', count >= 19);
     reset.hidden = count === 0;
 
-    var message = card.getAttribute('data-status').replace('{n}', count);
-    if (prev < 10 && count >= 10) message += ' ' + card.getAttribute('data-won-10');
-    if (prev < 19 && count >= 19) message += ' ' + card.getAttribute('data-won-19');
+    // data-status-one (optional) is the singular, used for 0 and 1 in French.
+    var template = (count <= 1 && card.getAttribute('data-status-one')) || card.getAttribute('data-status');
+    var message = template.replace('{n}', count);
+    var won = [];
+    if (prev < 10 && count >= 10) won.push(card.getAttribute('data-won-10'));
+    if (prev < 19 && count >= 19) won.push(card.getAttribute('data-won-19'));
+    if (won.length) message += '. ' + won.join(' ');
     status.textContent = message;
 
     if (tapped && tapped.classList.contains('is-on')) {
