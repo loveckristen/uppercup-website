@@ -21,6 +21,20 @@ Styles are in `assets/css/style.css`; images are in `assets/img/`.
 Every page links the stylesheet as `style.css?v=N`. Raise the number on all fourteen
 pages whenever the stylesheet changes, so returning visitors don't keep an old copy.
 
+## Adding a new Uppertoon
+
+Each month, on both `uppertoons.html` and `en/uppertoons.html`:
+
+1. Add the images to `assets/img/uppertoons/`: `uppertoon-NN.webp` (full page,
+   about 1080 px wide) and `uppertoon-NN-thumb.webp` (480 px wide).
+2. Move the issue currently in `<figure class="toon-feature">` to the top of
+   the `<ol class="toons__grid">` list, as an `<li class="toon">` like its
+   neighbours: point the `<img>` at the `-thumb.webp` file, use the thumb's
+   `width`/`height`, add `loading="lazy"`, and turn `<figcaption>` into `<p>`.
+3. Put the new issue in the figure: full image, its real `width`/`height`,
+   a caption ("Uppertoon #NN · Mois AAAA" / "Uppertoon #NN · Month YYYY") and
+   a one-sentence `alt` describing what happens in the comic.
+
 ## Contact form
 
 The form on the contact pages sends through [Web3Forms](https://web3forms.com),

@@ -134,7 +134,7 @@ a {
    on one line, the page links get their own row and the language button
    moves up beside the wordmark. On phones the links wrap to a tight second
    row. */
-@media (max-width: 959px) {
+@media (max-width: 999px) {
   .masthead__row {
     position: relative;
   }
@@ -1499,11 +1499,13 @@ a {
   margin: 0;
 }
 
+/* uppertoons.js sets --ratio (width / height) for each comic, so the box has
+   its final size before the image loads and the buttons don't jump. */
 .viewer__img {
   display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: calc(100vh - 11rem);
+  width: min(100%, (100vh - 11rem) * var(--ratio, 0.72));
+  height: auto;
+  aspect-ratio: var(--ratio, 0.72);
   margin: 0 auto;
 }
 

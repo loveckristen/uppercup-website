@@ -32,8 +32,11 @@
   function show(i) {
     index = (i + links.length) % links.length; // wraps at both ends
     var link = links[index];
+    var thumb = link.querySelector('img');
+    // Reserve the comic's shape before it loads so the buttons don't jump.
+    img.style.setProperty('--ratio', thumb.getAttribute('width') / thumb.getAttribute('height'));
     img.src = link.getAttribute('href');
-    img.alt = link.querySelector('img').alt;
+    img.alt = thumb.alt;
     cap.textContent = link.getAttribute('data-caption');
   }
 
@@ -58,7 +61,11 @@
     finish();
   }
 
-  dialog.addEventListener('close', finish);
+  // The native event can arrive late (after a quick reopen), so only tidy up
+  // if the dialog is really closed by then.
+  dialog.addEventListener('close', function () {
+    if (!dialog.open) finish();
+  });
 
   for (var i = 0; i < links.length; i++) {
     (function (n) {
