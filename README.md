@@ -74,8 +74,9 @@ and the details (20 g of protein, maple syrup) come from the caption of the caf√
 Instagram reel. The video (`assets/video/sugar-ray.mp4`) is that reel, saved from
 Instagram; `assets/img/sugar-ray-poster.jpg` is a still from it. Like the Game Day
 video, it starts on its own, muted and looping, and stays paused for visitors whose
-device asks for reduced motion. Side by side, the video sets the height and the photo
-trims to match, so both columns end on the same line.
+device asks for reduced motion. Side by side, the panel and the whole photo set the
+height (the photo is never cropped) and the video fills the frame beside them,
+trimming a little off its edges, so both columns end on the same line.
 
 To feature another drink, add a panel like the Sugar Ray one in both
 `specialites.html` and `en/specialties.html`.

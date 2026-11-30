@@ -967,27 +967,20 @@ a {
   text-underline-offset: 3px;
 }
 
-/* Side by side, the video keeps its full 9:16 frame and sets the row's
-   height; the photo under the Sugar Ray panel stretches or trims to fill
-   whatever is left, so both columns end on the same line. */
+/* Side by side, the Sugar Ray panel and the whole, uncropped photo set the
+   row's height, and the video fills the frame beside them, trimming a little
+   off its sides as needed. The columns are proportioned so the trim stays small. */
 @media (min-width: 900px) {
   .feature-layout {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   }
 
-  .feature-layout .stack {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .feature-layout__photo {
+  .feature-layout__video {
     position: relative;
-    flex: 1;
-    min-height: 240px;
+    align-self: stretch;
   }
 
-  .shot.feature-layout__photo img {
+  .shot.feature-layout__video video {
     position: absolute;
     inset: 0;
     height: 100%;
