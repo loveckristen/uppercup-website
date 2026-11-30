@@ -130,7 +130,8 @@ a {
   }
 
   /* On a phone the page links get their own row, and the language button
-     moves up beside the wordmark so the four links fit on one line. */
+     moves up beside the wordmark to leave them the full width. Five links
+     don't fit on one line at phone width, so they wrap to a tight second row. */
   .masthead__row {
     position: relative;
   }
@@ -139,6 +140,11 @@ a {
     flex-basis: 100%;
     gap: clamp(0.7rem, 3.5vw, 1.25rem);
     font-size: 0.9375rem;
+  }
+
+  /* Scoped so it beats the base .nav gap, which comes later in the file. */
+  .masthead__row .nav {
+    row-gap: 0;
   }
 
   .nav .nav__lang {
