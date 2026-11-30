@@ -70,10 +70,15 @@ asks for reduced motion.
 ## Specialties
 
 The Specialties pages feature the Sugar Ray: the photo is the home page's hero shot,
-and the details (20 g of protein, maple syrup) come from the café's Instagram reel,
-which is embedded beside it with Instagram's own `embed.js`. Without JavaScript, or
-if Instagram is blocked, a link to the reel shows instead. To feature another drink,
-add a panel like the Sugar Ray one in both `specialites.html` and `en/specialties.html`.
+and the details (20 g of protein, maple syrup) come from the caption of the café's
+Instagram reel. The video (`assets/video/sugar-ray.mp4`) is that reel, saved from
+Instagram; `assets/img/sugar-ray-poster.jpg` is a still from it. Like the Game Day
+video, it starts on its own, muted and looping, and stays paused for visitors whose
+device asks for reduced motion. Side by side, the video sets the height and the photo
+trims to match, so both columns end on the same line.
+
+To feature another drink, add a panel like the Sugar Ray one in both
+`specialites.html` and `en/specialties.html`.
 
 ## Where the details came from
 
@@ -90,5 +95,6 @@ Wrap any unconfirmed text in `<span class="tbc">` to outline it in dashed red.
 - The date of the next Game Day and its sign-up link (see Game Day below)
 - Confirmation that the Google listing details are current
 - Food menu, if there is one
+- Sugar Ray protein: the reel's caption says 20 g, but the text on the video says 25 g
 - Original image files (apart from the photo wall, the current ones are cropped from
   phone screenshots)

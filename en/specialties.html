@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bowlby+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=9">
+  <link rel="stylesheet" href="../assets/css/style.css?v=10">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -36,26 +36,35 @@
       <p>Drinks you'll only find here, starting with the Sugar Ray.</p>
     </div>
 
-    <div class="wrap contact-layout">
+    <div class="wrap contact-layout feature-layout">
       <div class="stack">
         <section class="panel panel--yellow specialty">
           <h2 class="display">Sugar Ray</h2>
           <p class="specialty__tag">Our protein drink</p>
           <p>Twenty grams of protein, sweetened with maple syrup, the Canadian way. The heavyweights' pick, before or after training.</p>
           <a class="btn" href="menu.html">See the full menu</a>
+          <p class="specialty__more"><a href="https://www.instagram.com/reel/DNOXwMCOvgu/">Watch the video on Instagram</a></p>
         </section>
 
-        <figure class="shot">
+        <figure class="shot feature-layout__photo">
           <img src="../assets/img/coffee-pour.webp" width="1048" height="1318" alt="The Sugar Ray: milk poured into an iced coffee against a black background">
         </figure>
       </div>
 
-      <div class="reel">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DNOXwMCOvgu/" data-instgrm-version="14" data-instgrm-captioned>
-          <a href="https://www.instagram.com/reel/DNOXwMCOvgu/">Watch the Sugar Ray video on Instagram</a>
-        </blockquote>
-        <script async src="https://www.instagram.com/embed.js"></script>
-      </div>
+      <figure class="shot feature-layout__video">
+        <video controls autoplay muted loop playsinline preload="auto" poster="../assets/img/sugar-ray-poster.jpg" width="720" height="1280" aria-label="Video of the Sugar Ray, the café's signature drink">
+          <source src="../assets/video/sugar-ray.mp4" type="video/mp4">
+          <a href="https://www.instagram.com/reel/DNOXwMCOvgu/">Watch the video on Instagram</a>
+        </video>
+        <script>
+          // Reduced motion requested: the video waits for the play button.
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const video = document.querySelector(".feature-layout__video video");
+            video.removeAttribute("autoplay");
+            video.pause();
+          }
+        </script>
+      </figure>
     </div>
   </main>
 

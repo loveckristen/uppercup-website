@@ -957,24 +957,40 @@ a {
   margin-top: 1.5rem;
 }
 
-/* Instagram's embed.js swaps the blockquote for an iframe and sizes it;
-   until then (or without JS) the link inside shows on its own. */
-.reel {
-  align-self: start;
+.specialty__more {
+  margin-top: 1rem;
+  font-weight: 600;
 }
 
-.reel .instagram-media {
-  margin: 0 !important;
-  min-width: 0 !important;
-  width: 100% !important;
-  max-width: 540px !important;
-  border: var(--rule) solid var(--ink) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
+.specialty__more a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
-.reel blockquote.instagram-media {
-  padding: 1.5rem;
-  background: var(--yellow);
-  font-weight: 700;
+/* Side by side, the video keeps its full 9:16 frame and sets the row's
+   height; the photo under the Sugar Ray panel stretches or trims to fill
+   whatever is left, so both columns end on the same line. */
+@media (min-width: 900px) {
+  .feature-layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .feature-layout .stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .feature-layout__photo {
+    position: relative;
+    flex: 1;
+    min-height: 240px;
+  }
+
+  .shot.feature-layout__photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+  }
 }
