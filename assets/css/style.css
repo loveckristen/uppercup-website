@@ -293,7 +293,7 @@ a {
   }
 }
 
-/* The one piece of motion: the logo lands like a punch. */
+/* The logo lands like a punch. */
 @media (prefers-reduced-motion: no-preference) {
   .hero__logo img {
     animation: punch 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
@@ -388,6 +388,8 @@ a {
 
 .about {
   padding-block: clamp(3.5rem, 9vw, 6.5rem);
+  /* Her panel starts off to the left; don't let it widen the page on phones. */
+  overflow-x: clip;
 }
 
 .about__grid {
@@ -411,6 +413,65 @@ a {
 
 .strip img:last-child {
   margin-top: 18%;
+}
+
+/* The two boxer panels swing into the frame when they scroll into view:
+   hers throws a hook in from the left, his slams up from below. home.js adds
+   .is-armed (hidden, waiting) and then .is-in; without JS they just show. */
+@media (prefers-reduced-motion: no-preference) {
+  .strip.is-armed img {
+    opacity: 0;
+  }
+
+  .strip.is-in img:first-child {
+    animation: hook-in 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+    transform-origin: 0% 100%;
+  }
+
+  .strip.is-in img:last-child {
+    animation: slam-up 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.25s both;
+    transform-origin: 50% 100%;
+  }
+
+  @keyframes hook-in {
+    from {
+      opacity: 0;
+      transform: translateX(-45%) rotate(-14deg);
+    }
+    30% {
+      opacity: 1;
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes slam-up {
+    from {
+      opacity: 0;
+      transform: translateY(35%) scale(0.8) rotate(6deg);
+    }
+    30% {
+      opacity: 1;
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @media (hover: hover) {
+    .strip img {
+      transition: transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+
+    .strip img:first-child:hover {
+      transform: translateX(-4px) rotate(-3deg) scale(1.03);
+    }
+
+    .strip img:last-child:hover {
+      transform: translateY(-6px) rotate(2deg) scale(1.03);
+    }
+  }
 }
 
 .about__text h2 {
