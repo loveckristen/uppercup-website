@@ -10,12 +10,13 @@ Plain static site: no build step, no dependencies.
 | --- | --- | --- |
 | Home | `index.html` | `en/index.html` |
 | Menu | `menu.html` | `en/menu.html` |
+| Specialties | `specialites.html` | `en/specialties.html` |
 | Game Day | `journee-jeux.html` | `en/game-day.html` |
 | Contact | `contact.html` | `en/contact.html` |
 
 Styles are in `assets/css/style.css`; images are in `assets/img/`.
 
-Every page links the stylesheet as `style.css?v=N`. Raise the number on all eight
+Every page links the stylesheet as `style.css?v=N`. Raise the number on all ten
 pages whenever the stylesheet changes, so returning visitors don't keep an old copy.
 
 ## Contact form
@@ -65,6 +66,14 @@ edition, cut just before its closing card with the November 14 date so it doesn'
 advertise a past event. It starts on its own, muted and looping; visitors
 turn the sound on with the player's controls. It stays paused for visitors whose device
 asks for reduced motion.
+
+## Specialties
+
+The Specialties pages feature the Sugar Ray: the photo is the home page's hero shot,
+and the details (20 g of protein, maple syrup) come from the café's Instagram reel,
+which is embedded beside it with Instagram's own `embed.js`. Without JavaScript, or
+if Instagram is blocked, a link to the reel shows instead. To feature another drink,
+add a panel like the Sugar Ray one in both `specialites.html` and `en/specialties.html`.
 
 ## Where the details came from
 
