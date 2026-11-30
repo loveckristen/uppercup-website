@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loyalty card | Café L'Uppercup</title>
+  <meta name="description" content="Café L'Uppercup's loyalty card: 9 coffees and your 10th is free, 19 and you get a free boxing or fitness class at Boxe Office.">
+  <link rel="alternate" hreflang="fr" href="../fidelite.html">
+  <link rel="alternate" hreflang="en" href="loyalty.html">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bowlby+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=12">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead__row">
+      <a class="wordmark" href="./"><span class="wordmark__pre">Café </span>L'Uppercup</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="menu.html">Menu</a>
+        <a href="specialties.html">Specialties</a>
+        <a href="game-day.html">Game Day</a>
+        <a href="loyalty.html" aria-current="page">Loyalty</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav__lang" href="../fidelite.html" lang="fr" hreflang="fr" aria-label="Version française">FR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap page-head">
+      <h1 class="display">Loyalty card</h1>
+      <p>Your coffee can take you further…</p>
+    </div>
+
+    <section class="wrap loyalty" data-loyalty data-status="{n} of 19 stamps" data-won-10="Free coffee!" data-won-19="K.O.! Free class at Boxe Office!" aria-label="Loyalty card demo">
+      <div class="loyalty__frame">
+        <ol class="loyalty__card" aria-label="Loyalty card, 19 stamps">
+          <li><button type="button" class="stamp" data-n="1" aria-pressed="false" aria-label="Stamp 1"><span class="stamp__num">01</span></button></li>
+          <li><button type="button" class="stamp" data-n="2" aria-pressed="false" aria-label="Stamp 2"><span class="stamp__num">02</span></button></li>
+          <li><button type="button" class="stamp" data-n="3" aria-pressed="false" aria-label="Stamp 3"><span class="stamp__num">03</span></button></li>
+          <li><button type="button" class="stamp" data-n="4" aria-pressed="false" aria-label="Stamp 4"><span class="stamp__num">04</span></button></li>
+          <li><button type="button" class="stamp" data-n="5" aria-pressed="false" aria-label="Stamp 5"><span class="stamp__num">05</span></button></li>
+          <li><button type="button" class="stamp" data-n="6" aria-pressed="false" aria-label="Stamp 6"><span class="stamp__num">06</span></button></li>
+          <li><button type="button" class="stamp" data-n="7" aria-pressed="false" aria-label="Stamp 7"><span class="stamp__num">07</span></button></li>
+          <li><button type="button" class="stamp" data-n="8" aria-pressed="false" aria-label="Stamp 8"><span class="stamp__num">08</span></button></li>
+          <li><button type="button" class="stamp" data-n="9" aria-pressed="false" aria-label="Stamp 9"><span class="stamp__num">09</span></button></li>
+          <li><button type="button" class="stamp stamp--coffee" data-n="10" aria-pressed="false" aria-label="Stamp 10"><span class="stamp__num">10</span><span class="stamp__tag">Free</span></button></li>
+          <li><button type="button" class="stamp" data-n="11" aria-pressed="false" aria-label="Stamp 11"><span class="stamp__num">11</span></button></li>
+          <li><button type="button" class="stamp" data-n="12" aria-pressed="false" aria-label="Stamp 12"><span class="stamp__num">12</span></button></li>
+          <li><button type="button" class="stamp" data-n="13" aria-pressed="false" aria-label="Stamp 13"><span class="stamp__num">13</span></button></li>
+          <li><button type="button" class="stamp" data-n="14" aria-pressed="false" aria-label="Stamp 14"><span class="stamp__num">14</span></button></li>
+          <li><button type="button" class="stamp" data-n="15" aria-pressed="false" aria-label="Stamp 15"><span class="stamp__num">15</span></button></li>
+          <li><button type="button" class="stamp" data-n="16" aria-pressed="false" aria-label="Stamp 16"><span class="stamp__num">16</span></button></li>
+          <li><button type="button" class="stamp" data-n="17" aria-pressed="false" aria-label="Stamp 17"><span class="stamp__num">17</span></button></li>
+          <li><button type="button" class="stamp" data-n="18" aria-pressed="false" aria-label="Stamp 18"><span class="stamp__num">18</span></button></li>
+          <li><button type="button" class="stamp stamp--ko" data-n="19" aria-pressed="false" aria-label="Stamp 19"><span class="stamp__num">19</span><span class="stamp__tag">K.O.</span></button></li>
+        </ol>
+        <div class="loyalty__burst" aria-hidden="true">K.O.!</div>
+      </div>
+      <div class="loyalty__controls">
+        <p class="loyalty__status" aria-live="polite"></p>
+        <button type="button" class="btn loyalty__reset" hidden>Start over</button>
+      </div>
+
+      <ul class="loyalty__rewards">
+        <li class="reward" data-at="10">
+          <span class="reward__icon" aria-hidden="true">☕</span>
+          <p><strong>9 coffees → your 10th is free</strong> <span class="reward__won">Earned!</span></p>
+        </li>
+        <li class="reward" data-at="19">
+          <span class="reward__icon" aria-hidden="true">🥊</span>
+          <p><strong>19 → BOOM!</strong> A free boxing or fitness class at Boxe Office. <span class="reward__won">Earned!</span><br>
+          <a href="https://www.boxeoffice.com/" target="_blank" rel="noopener">Visit Boxe Office →</a></p>
+        </li>
+      </ul>
+
+      <p class="loyalty__ask">Ask for your card at the counter.</p>
+      <p class="loyalty__fine">Just for fun: the real card is waiting at the counter.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div>
+        <p class="foot__brand">Café L'Uppercup</p>
+        <p class="foot__small"><a href="https://www.instagram.com/cafeluppercup/" translate="no">Instagram: @cafeluppercup</a></p>
+        <p class="foot__small"><a href="game-day.html">Game Day</a></p>
+        <p class="foot__small"><a href="contact.html">Write to us</a></p>
+        <p class="foot__small">© 2026 Café L'Uppercup</p>
+      </div>
+      <div>
+        <h2>Address</h2>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+L%27Uppercup%2C+550+Av.+du+Pr%C3%A9sident-Kennedy%2C+Montr%C3%A9al">550 Avenue du Président-Kennedy<br>Montréal, QC H3A 1L8</a></p>
+        <p><a href="tel:+15147747310">514 774-7310</a></p>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <p>Monday to Friday: 7 am to 6 pm</p>
+        <p>Saturday and Sunday: 9 am to 5 pm</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/loyalty.js" defer></script>
+</body>
+</html>
