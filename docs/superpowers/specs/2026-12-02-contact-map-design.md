@@ -12,7 +12,7 @@ link. *(Owner's choice: "Contact page only".)*
   (`figure.shot`) under the yellow "Ou passez nous voir / Or drop by" panel.
   The photo already played the "where is it" role; Instagram stays linked from
   the panel.
-- Embed: `https://maps.google.com/maps?q=<café + address>&hl=fr|en&z=16&output=embed`
+- Embed: `https://maps.google.com/maps?q=<street address>&hl=fr|en&z=16&output=embed` (the café name gave no pin in testing; the plain address shows one)
   in an `<iframe>` with `loading="lazy"`, `referrerpolicy="no-referrer-when-downgrade"`,
   `title="Carte : Café L'Uppercup"` / `"Map: Café L'Uppercup"`.
 - Framed like the other media (`.shot`, ink border). Height 360px on phones;
