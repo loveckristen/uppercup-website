@@ -1069,8 +1069,10 @@ a {
 }
 
 @media (min-width: 900px) {
-  /* The map fills whatever height the form column leaves under the panel. */
-  .contact-layout .stack {
+  /* Contact page only: the map fills whatever height the form column leaves
+     under the panel (the layout aligns items to the top, so stretch this one). */
+  .stack:has(.shot--map) {
+    align-self: stretch;
     grid-template-rows: auto 1fr;
   }
 
