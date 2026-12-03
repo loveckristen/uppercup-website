@@ -128,10 +128,13 @@ a {
   .wordmark__pre {
     display: none;
   }
+}
 
-  /* On a phone the page links get their own row, and the language button
-     moves up beside the wordmark to leave them the full width. Five links
-     don't fit on one line at phone width, so they wrap to a tight second row. */
+/* Below the width where the wordmark, six links and the language button fit
+   on one line, the page links get their own row and the language button
+   moves up beside the wordmark. On phones the links wrap to a tight second
+   row. */
+@media (max-width: 999px) {
   .masthead__row {
     position: relative;
   }
@@ -1366,5 +1369,191 @@ a {
       opacity: 1;
       transform: translateY(-55%) rotate(6deg);
     }
+  }
+}
+
+/* ---------- Uppertoons ---------- */
+/* uppertoons.html / en/uppertoons.html. The newest issue sits in
+   .toon-feature; older ones fill .toons__grid. uppertoons.js opens any of
+   them in the .viewer dialog. */
+
+.toons {
+  padding-bottom: clamp(3.5rem, 9vw, 6rem);
+}
+
+.toons__head {
+  margin: 2.5rem 0 1.25rem;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.toons__head:first-child {
+  margin-top: 0;
+}
+
+.toon__link {
+  display: block;
+  border: var(--rule) solid var(--ink);
+  background: var(--paper);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.toon__link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.toon__link:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--yellow);
+}
+
+.toon__link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.toon__cap {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.toon__no {
+  display: block;
+  font-weight: 700;
+}
+
+.toon-feature {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.toon-feature .toon__link {
+  max-width: 34rem;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.toon-feature .toon__cap {
+  font-size: 1.1rem;
+}
+
+.toon-feature .toon__title {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+@media (min-width: 900px) {
+  .toon-feature {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: end;
+  }
+}
+
+.toons__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: clamp(1rem, 3vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Issues 15+ are a touch wider than 1-14; keep the grid even. */
+.toons__grid .toon__link img {
+  aspect-ratio: 480 / 664;
+  object-fit: cover;
+  object-position: top;
+}
+
+.toons__credit {
+  margin-top: 2.5rem;
+  color: var(--slate);
+  font-size: 0.9rem;
+}
+
+/* Viewer */
+.has-viewer {
+  overflow: hidden;
+}
+
+.viewer {
+  width: min(100vw - 2rem, 46rem);
+  max-height: calc(100vh - 2rem);
+  padding: 1rem;
+  border: var(--rule) solid var(--ink);
+  background: var(--paper);
+  box-shadow: 8px 8px 0 var(--yellow);
+}
+
+.viewer::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+
+.viewer__fig {
+  margin: 0;
+}
+
+/* uppertoons.js sets --ratio (width / height) for each comic, so the box has
+   its final size before the image loads and the buttons don't jump. */
+.viewer__img {
+  display: block;
+  width: min(100%, (100vh - 11rem) * var(--ratio, 0.72));
+  height: auto;
+  aspect-ratio: var(--ratio, 0.72);
+  margin: 0 auto;
+}
+
+.viewer__cap {
+  margin-top: 0.6rem;
+  padding-right: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.viewer__bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.viewer__bar .btn {
+  font-size: 0.9rem;
+  padding: 0.6rem 1rem 0.55rem;
+}
+
+.viewer__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 3px solid var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+  font: 700 1.6rem/1 var(--text);
+  cursor: pointer;
+}
+
+.viewer__close:focus-visible,
+.viewer .btn:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toon__link {
+    transition: none;
+  }
+
+  .toon__link:hover {
+    transform: none;
   }
 }
