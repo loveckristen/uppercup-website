@@ -15,7 +15,7 @@
 ## Global Constraints
 
 - Contact pages only; home "Nous trouver / Find us" and all footers unchanged.
-- iframe src: `https://maps.google.com/maps?q=550+Avenue+du+Pr%C3%A9sident-Kennedy%2C+Montr%C3%A9al%2C+QC+H3A+1L8&hl=fr&z=16&output=embed` (EN: `hl=en`). The café-name query showed no pin; the plain address does.
+- iframe src: `https://maps.google.com/maps?q=L%27Uppercup%2C+Montr%C3%A9al&hl=fr&z=16&output=embed` (EN: `hl=en`). This matches the café's Google listing (named pin + card); the earlier name+address query showed no pin.
 - iframe attributes: `loading="lazy"`, `referrerpolicy="no-referrer-when-downgrade"`, `title="Carte : Café L'Uppercup"` / `title="Map: Café L'Uppercup"`.
 - Address link in the yellow panel stays as is.
 - `style.css?v=14` → `v=15` on all fourteen pages.
