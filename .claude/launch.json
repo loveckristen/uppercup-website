@@ -4,8 +4,36 @@
     {
       "name": "site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4173"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4173"
+      ],
       "port": 4173
+    },
+    {
+      "name": "le-den",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4180",
+        "--directory",
+        "/Users/kristenchen/git/cafe-le-den"
+      ],
+      "port": 4180
+    },
+    {
+      "name": "actimuse",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4190",
+        "--directory",
+        "/Users/kristenchen/git/cafe-actimuse"
+      ],
+      "port": 4190
     }
   ]
 }
