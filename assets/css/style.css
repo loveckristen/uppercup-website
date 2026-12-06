@@ -12,6 +12,7 @@
   --slate: #4a4e54;
   --slate-rail: #2e3136;
   --gold: #efc27c;
+  --cream: #f6ecd2;
 
   --display: "Bowlby One", "Arial Black", Impact, sans-serif;
   --text: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -1086,6 +1087,97 @@ a {
 }
 
 /* ---------- Game Day page ---------- */
+
+/* Comic-poster look, after the café's Game Day poster: cream halftone paper, a
+   yellow/blue/red speed-line burst behind the title, tilted caption boxes, and panels
+   with a hard black drop shadow. Only this page (main.comic) uses it. */
+.comic {
+  background-color: var(--cream);
+  background-image: radial-gradient(rgb(0 0 0 / 0.09) 1.3px, transparent 1.7px);
+  background-size: 11px 11px;
+}
+
+.comic-burst {
+  position: relative;
+  overflow: hidden;
+  border-bottom: var(--rule) solid var(--ink);
+  background: repeating-conic-gradient(from 4deg at 18% 72%,
+    var(--yellow) 0deg 9deg, var(--blue) 9deg 13deg,
+    var(--yellow) 13deg 22deg, var(--red) 22deg 25deg);
+}
+
+/* Halftone dots over the rays, like the poster's print texture. */
+.comic-burst::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(0 0 0 / 0.16) 1.5px, transparent 2px);
+  background-size: 9px 9px;
+  pointer-events: none;
+}
+
+.comic-head {
+  position: relative;
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.comic-head h1 {
+  display: inline-block;
+  color: var(--red);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-3deg);
+  transform-origin: left bottom;
+}
+
+.comic-head p,
+.captions li {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.comic-head p {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.1rem;
+  font-weight: 600;
+}
+
+.captions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1rem;
+  margin-top: 1.4rem;
+}
+
+.captions li {
+  padding: 0.45rem 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 0.9375rem;
+}
+
+.captions li:nth-child(4n + 1) { transform: rotate(-1.5deg); }
+.captions li:nth-child(4n + 2) { transform: rotate(1deg); }
+.captions li:nth-child(4n + 3) { transform: rotate(-0.75deg); background: var(--yellow); }
+.captions li:nth-child(4n + 4) { transform: rotate(1.5deg); }
+
+.comic .gameday-layout {
+  gap: 24px;
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.comic .panel,
+.comic .shot {
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.comic .signup__form {
+  background: var(--paper);
+}
+
 
 .gameday h2 {
   font-size: 1.75rem;
