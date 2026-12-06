@@ -1118,6 +1118,86 @@ a {
   margin: 0.15rem 0 0;
 }
 
+/* Game Day sign-up: hidden until a date is set (see assets/js/gameday.js) */
+.signup {
+  padding-bottom: clamp(3rem, 8vw, 5.5rem);
+  scroll-margin-top: 1rem;
+}
+
+.signup[hidden],
+.gameday[hidden] {
+  display: none;
+}
+
+.signup__form {
+  max-width: 46rem;
+}
+
+.signup__head h2 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  margin-bottom: 0.25rem;
+}
+
+.field__hint {
+  font-size: 0.9375rem;
+}
+
+.choices {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.choices legend {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.95rem;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choices input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.choices label:has(input:checked) {
+  background: var(--yellow);
+}
+
+.choices label:has(input:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.signup__pay {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 3px dashed var(--ink);
+}
+
+.signup__pay a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Specialties page ---------- */
 
 .specialty h2 {

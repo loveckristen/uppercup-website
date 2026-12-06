@@ -50,6 +50,53 @@ To switch it on:
 
 The key is meant to be public, so it is safe to commit.
 
+## Game Day sign-up
+
+The Game Day pages (`journee-jeux.html`, `en/game-day.html`) have a sign-up form that stays
+hidden until a date is set. Sign-ups go into a Google Form ("Game day") and its linked
+Google Sheet, one row per sign-up.
+
+**Currently connected to a demo form** in the web studio's Google account, with the same
+questions and options as the café's own "Game day" form. Its response Sheet is view-only to
+anyone with the link, so the owner can watch test sign-ups arrive:
+https://docs.google.com/spreadsheets/d/1eFyfJQlmutJQhUf9fmhrdWiRCvhEbf-HiITOfJO2a8s/edit
+
+**Before real sign-ups**, point the pages at a form the café owns:
+
+1. In the café's Google account, run `tools/google-forms-setup.gs` (instructions at the top
+   of the file: paste it into a new project at script.google.com, run `setup`, allow
+   access). Set `SHARE_SHEET_BY_LINK = false` first: the sheet will hold customers' names.
+2. It prints the form's `formAction` and four field IDs. On both pages, put `formAction` in
+   the sign-up form's `action="…"` and replace the four `entry.NNN` names (below).
+3. Send one test sign-up and check it appears in the sheet.
+4. For an email on every sign-up: in the form, Responses tab → ⋮ → "Get email
+   notifications for new responses".
+
+(Or keep the café's existing "Game day" form: ask its owner to share its edit access and
+copy its field IDs from a pre-filled link.)
+
+**To open sign-ups for a new date**, on both pages:
+
+1. Find `data-date=""` on the sign-up section (`id="inscription"` / `id="sign-up"`) and put
+   the date in, as `YYYY-MM-DD` (for example `data-date="2027-01-16"`).
+2. That's it: the "next date coming soon" panel is replaced by "Next Game Day: <date>",
+   and the form appears below the video. Once the day is over (Montréal time), the page goes
+   back to "coming soon" by itself.
+
+Also, in the Google Form, update the description with the new date and clear or archive the
+previous Game Day's responses: the form doesn't record which date a sign-up is for.
+
+**If you edit the Google Form:** the website sends each answer to a field ID
+(`entry.807351314` names, `entry.782884780` time slot, `entry.1734643515` how they heard,
+`entry.1278082015` e-transfer) using the form's exact option text (for example
+`3pm till 5pm`). Renaming an option or changing the time slots in the form means updating
+the matching `value="…"` in both pages, or those sign-ups will be lost. Adding a new
+*required* question to the form will make every website sign-up fail until it's added here.
+
+Google doesn't tell the website whether it accepted a sign-up, so after any change, send one
+test sign-up and check it appears in the responses. Visitors without JavaScript see the
+"coming soon" panel, which gives the phone number. The script is `assets/js/gameday.js`.
+
 ## Preview locally
 
 ```bash
