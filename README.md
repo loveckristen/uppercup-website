@@ -125,6 +125,12 @@ sign-up form for the November 14, 2026 edition. When a new date is set, replace 
 yellow panel's text and button in `journee-jeux.html` and `en/game-day.html` with the
 date and the sign-up link, and update the details if they changed.
 
+The page's comic-poster look (cream halftone paper, speed-line burst behind the title,
+tilted caption boxes) follows the café's Game Day poster on Instagram
+(https://www.instagram.com/p/Dfal0IrMMp1/); the styles are under "Game Day page" in
+`style.css`. The caption boxes under the title (time slots, price, 18 spots per session,
+come solo or with friends) are plain text in both pages: update them if those change.
+
 The video (`assets/video/game-day.mp4`) is the café's Instagram reel announcing that
 edition, cut just before its closing card with the November 14 date so it doesn't
 advertise a past event. It starts on its own, muted and looping; visitors
