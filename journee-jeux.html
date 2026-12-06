@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bowlby+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=17">
+  <link rel="stylesheet" href="assets/css/style.css?v=18">
 </head>
 <body>
   <div class="concept-note" role="note">Aperçu de démonstration — ce n’est pas encore le site officiel du Café L’Uppercup. La date de la Journée jeux est un exemple.</div>
@@ -40,9 +40,9 @@
       <p>Un après-midi de jeux de société au café&nbsp;: on sort Uno, Monopoly Deal et bien d'autres, et le café est compris.</p>
     </div>
 
-    <div class="wrap contact-layout">
+    <div class="wrap gameday-layout">
       <div class="stack">
-        <!-- Prochaine Journée jeux : mettre la date dans data-date sur la section d'inscription plus bas (id="inscription"). -->
+        <!-- Prochaine Journée jeux : mettre la date dans data-date sur la section d'inscription (id="inscription"). -->
         <section class="panel panel--yellow gameday" data-gameday-undated>
           <h2 class="display">Prochaine date à venir</h2>
           <p>La date de la prochaine Journée jeux n'est pas encore fixée. On l'annonce sur Instagram&nbsp;: suivez-nous pour ne pas la manquer.</p>
@@ -52,91 +52,76 @@
 
         <section class="panel panel--yellow gameday" data-gameday-dated hidden>
           <h2 class="display">Prochaine Journée jeux&nbsp;: <span data-gameday-date></span></h2>
-          <p>Choisissez votre round et réservez votre place ci-dessous. Les places sont confirmées par virement Interac.</p>
+          <p>Choisissez votre round et réservez votre place. Les places sont confirmées par virement Interac.</p>
           <a class="btn" href="#inscription">S'inscrire</a>
           <p>Une question&nbsp;? Appelez au <a href="tel:+15147747310">514 774-7310</a> ou <a href="contact.html">écrivez-nous</a>.</p>
         </section>
 
-        <section class="panel gameday">
-          <h2 class="display">La dernière fois</h2>
-          <p>Voici comment s'est passée la dernière édition, le 14 novembre. La prochaine pourrait changer.</p>
-          <dl class="facts">
-            <dt>Prix</dt>
-            <dd>12&nbsp;$ par personne, taxes comprises, avec un café</dd>
-            <dt>Jeux</dt>
-            <dd>Uno, Monopoly Deal et bien d'autres</dd>
-            <dt>Horaire</dt>
-            <dd>Deux rounds au choix&nbsp;: 13&nbsp;h à 15&nbsp;h ou 15&nbsp;h à 17&nbsp;h</dd>
-            <dt>Réservation</dt>
-            <dd>Places réservées à l'avance et confirmées par virement Interac</dd>
-          </dl>
-        </section>
+        <figure class="shot shot--fill">
+          <video controls autoplay muted loop playsinline poster="assets/img/game-day.webp" width="720" height="1280" aria-label="Vidéo de la dernière Journée jeux : des parties de Uno au café">
+            <source src="assets/video/game-day.mp4" type="video/mp4">
+            <a href="https://www.instagram.com/reel/Dfm1lHlMdDZ/">Voir la vidéo sur Instagram</a>
+          </video>
+          <script>
+            // Mouvement réduit demandé : la vidéo attend qu'on appuie sur lecture.
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              const video = document.querySelector(".shot video");
+              video.removeAttribute("autoplay");
+              video.pause();
+            }
+          </script>
+        </figure>
       </div>
 
-      <figure class="shot shot--fill">
-        <video controls autoplay muted loop playsinline poster="assets/img/game-day.webp" width="720" height="1280" aria-label="Vidéo de la dernière Journée jeux : des parties de Uno au café">
-          <source src="assets/video/game-day.mp4" type="video/mp4">
-          <a href="https://www.instagram.com/reel/Dfm1lHlMdDZ/">Voir la vidéo sur Instagram</a>
-        </video>
-        <script>
-          // Mouvement réduit demandé : la vidéo attend qu'on appuie sur lecture.
-          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            const video = document.querySelector(".shot video");
-            video.removeAttribute("autoplay");
-            video.pause();
-          }
-        </script>
-      </figure>
-    </div>
+      <!-- Inscription : cachée tant qu'il n'y a pas de date. Mettre la date de la prochaine
+           Journée jeux dans data-date (AAAA-MM-JJ). Elle s'affiche jusqu'à la fin de cette journée,
+           puis se cache de nouveau. Les inscriptions vont dans le formulaire Google du café ;
+           voir « Game Day sign-up » dans README.md. -->
+      <section class="signup" id="inscription" data-gameday data-gameday-dated data-date="2026-12-19" hidden>
+        <form class="form panel signup__form" action="https://docs.google.com/forms/d/e/1FAIpQLSdFgpBa4ZVBhKGTkwh_EkfSZuPkwlgiZUZSBycr945Vqp7hSw/formResponse" method="POST"
+              data-sending="Envoi en cours…"
+              data-sent="Vous êtes inscrit pour le {date}. Votre place est confirmée dès que votre virement arrive. À bientôt&nbsp;!"
+              data-failed="Votre inscription n'est pas passée. Réessayez dans un instant, ou appelez-nous au 514 774-7310.">
+          <div class="signup__head">
+            <h2 class="display">Inscription&nbsp;: <span data-gameday-date></span></h2>
+            <p>12&nbsp;$ par personne, taxes comprises, avec un café.</p>
+          </div>
 
-    <!-- Inscription : cachée tant qu'il n'y a pas de date. Mettre la date de la prochaine
-         Journée jeux dans data-date (AAAA-MM-JJ). Elle s'affiche jusqu'à la fin de cette journée,
-         puis se cache de nouveau. Les inscriptions vont dans le formulaire Google du café ;
-         voir « Game Day sign-up » dans README.md. -->
-    <section class="wrap signup" id="inscription" data-gameday data-gameday-dated data-date="2026-12-19" hidden>
-      <form class="form panel signup__form" action="https://docs.google.com/forms/d/e/1FAIpQLSdFgpBa4ZVBhKGTkwh_EkfSZuPkwlgiZUZSBycr945Vqp7hSw/formResponse" method="POST"
-            data-sending="Envoi en cours…"
-            data-sent="Vous êtes inscrit pour le {date}. Votre place est confirmée dès que votre virement arrive. À bientôt&nbsp;!"
-            data-failed="Votre inscription n'est pas passée. Réessayez dans un instant, ou appelez-nous au 514 774-7310.">
-        <div class="signup__head">
-          <h2 class="display">Inscription&nbsp;: <span data-gameday-date></span></h2>
-          <p>12&nbsp;$ par personne, taxes comprises, avec un café.</p>
-        </div>
+          <div class="field">
+            <label for="gd-names">Le nom de chaque personne qui vient</label>
+            <input id="gd-names" name="entry.807351314" type="text" autocomplete="off" required>
+            <p class="field__hint">Vous inscrivez un groupe&nbsp;? Mettez le nom de tout le monde ici.</p>
+          </div>
 
-        <div class="field">
-          <label for="gd-names">Le nom de chaque personne qui vient</label>
-          <input id="gd-names" name="entry.807351314" type="text" autocomplete="off" required>
-          <p class="field__hint">Vous inscrivez un groupe&nbsp;? Mettez le nom de tout le monde ici.</p>
-        </div>
-
-        <fieldset class="choices">
-          <legend>Quel round&nbsp;?</legend>
-          <label><input type="radio" name="entry.782884780" value="1pm till 3pm" required> 13&nbsp;h à 15&nbsp;h</label>
-          <label><input type="radio" name="entry.782884780" value="3pm till 5pm"> 15&nbsp;h à 17&nbsp;h</label>
-        </fieldset>
-
-        <fieldset class="choices">
-          <legend>Comment avez-vous entendu parler de la Journée jeux&nbsp;?</legend>
-          <label><input type="radio" name="entry.1734643515" value="Website" required> Notre site web</label>
-          <label><input type="radio" name="entry.1734643515" value="Friend"> Par un ami</label>
-          <label><input type="radio" name="entry.1734643515" value="Poster"> Une affiche</label>
-          <label><input type="radio" name="entry.1734643515" value="Instagram/TikTok"> Instagram ou TikTok</label>
-        </fieldset>
-
-        <div class="signup__pay">
-          <p><strong>Pour confirmer votre place,</strong> envoyez 12&nbsp;$ par personne par virement Interac à <a href="mailto:info@boxeoffice.com">info@boxeoffice.com</a>.</p>
           <fieldset class="choices">
-            <legend>Avez-vous envoyé le virement&nbsp;?</legend>
-            <label><input type="radio" name="entry.1278082015" value="Yes" required> Oui</label>
-            <label><input type="radio" name="entry.1278082015" value="No"> Pas encore</label>
+            <legend>Quel round&nbsp;?</legend>
+            <label><input type="radio" name="entry.782884780" value="1pm till 3pm" required> 13&nbsp;h à 15&nbsp;h</label>
+            <label><input type="radio" name="entry.782884780" value="3pm till 5pm"> 15&nbsp;h à 17&nbsp;h</label>
           </fieldset>
-        </div>
 
-        <p class="form__note">Vos réponses vont dans la feuille d'inscription du café (Google Forms), et on s'en sert seulement pour la Journée jeux.</p>
-        <button class="btn" type="submit">Réserver ma place</button>
-        <p class="form__status" data-form-status role="status" aria-live="polite"></p>
-      </form>
-    </section>
+          <fieldset class="choices">
+            <legend>Comment avez-vous entendu parler de la Journée jeux&nbsp;?</legend>
+            <label><input type="radio" name="entry.1734643515" value="Website" required> Notre site web</label>
+            <label><input type="radio" name="entry.1734643515" value="Friend"> Par un ami</label>
+            <label><input type="radio" name="entry.1734643515" value="Poster"> Une affiche</label>
+            <label><input type="radio" name="entry.1734643515" value="Instagram/TikTok"> Instagram ou TikTok</label>
+          </fieldset>
+
+          <div class="signup__pay">
+            <p><strong>Pour confirmer votre place,</strong> envoyez 12&nbsp;$ par personne par virement Interac à <a href="mailto:info@boxeoffice.com">info@boxeoffice.com</a>.</p>
+            <fieldset class="choices">
+              <legend>Avez-vous envoyé le virement&nbsp;?</legend>
+              <label><input type="radio" name="entry.1278082015" value="Yes" required> Oui</label>
+              <label><input type="radio" name="entry.1278082015" value="No"> Pas encore</label>
+            </fieldset>
+          </div>
+
+          <p class="form__note">Vos réponses vont dans la feuille d'inscription du café (Google Forms), et on s'en sert seulement pour la Journée jeux.</p>
+          <button class="btn" type="submit">Réserver ma place</button>
+          <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
   </main>
 
   <footer class="foot">

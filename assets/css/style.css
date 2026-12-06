@@ -1013,9 +1013,9 @@ a {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   }
 
-  /* Game Day: the video runs exactly as tall as the two panels beside it.
-     It's taken out of the flow so only the panels set the row's height,
-     then fills the frame, trimming its sides as needed. */
+  /* Game Day: the video fills whatever height its column leaves for it.
+     It's taken out of the flow so it never sets the height itself,
+     then fills the frame, trimming its edges as needed. */
   .shot--fill {
     position: relative;
     align-self: stretch;
@@ -1109,28 +1109,51 @@ a {
   white-space: nowrap;
 }
 
-.facts dt {
-  margin-top: 1.25rem;
-  font-weight: 700;
+/* Game Day layout: the "next Game Day" panel with the video under it on the left,
+   the sign-up form on the right, both columns the same height. With no date set
+   (no form), the panel and the video sit side by side instead. */
+.gameday-layout {
+  display: grid;
+  gap: 12px;
+  padding-bottom: clamp(3rem, 8vw, 5.5rem);
 }
 
-.facts dd {
-  margin: 0.15rem 0 0;
+@media (min-width: 900px) {
+  .gameday-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .gameday-layout > .stack {
+    grid-template-rows: auto 1fr;
+  }
+
+  .gameday-layout .shot--fill {
+    min-height: 320px;
+  }
+
+  .gameday-layout:not(:has(.signup:not([hidden]))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gameday-layout:not(:has(.signup:not([hidden]))) > .stack {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .signup,
+  .signup__form {
+    height: 100%;
+  }
 }
 
 /* Game Day sign-up: hidden until a date is set (see assets/js/gameday.js) */
 .signup {
-  padding-bottom: clamp(3rem, 8vw, 5.5rem);
   scroll-margin-top: 1rem;
 }
 
 .signup[hidden],
 .gameday[hidden] {
   display: none;
-}
-
-.signup__form {
-  max-width: 46rem;
 }
 
 .signup__head h2 {
