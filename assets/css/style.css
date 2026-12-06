@@ -1666,3 +1666,9 @@ a {
     transform: none;
   }
 }
+
+/* Pitch copy only: banner saying this is a demo, not the official site. */
+.concept-note {
+  background: var(--yellow); color: var(--ink); text-align: center;
+  font-size: .85rem; font-weight: 700; padding: 6px 16px; border-bottom: 2px solid var(--ink);
+}
