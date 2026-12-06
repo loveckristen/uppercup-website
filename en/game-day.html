@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bowlby+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=16">
+  <link rel="stylesheet" href="../assets/css/style.css?v=17">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -38,9 +38,9 @@
       <p>An afternoon of board and card games at the café: we bring out Uno, Monopoly Deal and plenty more, and a coffee is included.</p>
     </div>
 
-    <div class="wrap contact-layout">
+    <div class="wrap gameday-layout">
       <div class="stack">
-        <!-- Next Game Day: set the date in data-date on the sign-up section below (id="sign-up"). -->
+        <!-- Next Game Day: set the date in data-date on the sign-up section (id="sign-up"). -->
         <section class="panel panel--yellow gameday" data-gameday-undated>
           <h2 class="display">Next date coming soon</h2>
           <p>The date of the next Game Day isn't set yet. We announce it on Instagram, so follow us to catch it.</p>
@@ -50,90 +50,75 @@
 
         <section class="panel panel--yellow gameday" data-gameday-dated hidden>
           <h2 class="display">Next Game Day: <span data-gameday-date></span></h2>
-          <p>Pick your round and save your spot below. Spots are confirmed by Interac e-transfer.</p>
+          <p>Pick your round and save your spot. Spots are confirmed by Interac e-transfer.</p>
           <a class="btn" href="#sign-up">Sign up</a>
           <p>Questions? Call <a href="tel:+15147747310">514 774-7310</a> or <a href="contact.html">write to us</a>.</p>
         </section>
 
-        <section class="panel gameday">
-          <h2 class="display">Last time</h2>
-          <p>Here's how the last one went, on November 14. The next one may change.</p>
-          <dl class="facts">
-            <dt>Price</dt>
-            <dd>$12 per person, taxes included, with a coffee</dd>
-            <dt>Games</dt>
-            <dd>Uno, Monopoly Deal and plenty more</dd>
-            <dt>Time</dt>
-            <dd>Two rounds to choose from: 1&nbsp;pm to 3&nbsp;pm or 3&nbsp;pm to 5&nbsp;pm</dd>
-            <dt>Booking</dt>
-            <dd>Spots booked ahead and confirmed by Interac e-transfer</dd>
-          </dl>
-        </section>
+        <figure class="shot shot--fill">
+          <video controls autoplay muted loop playsinline poster="../assets/img/game-day.webp" width="720" height="1280" aria-label="Video from the last Game Day: rounds of Uno at the café">
+            <source src="../assets/video/game-day.mp4" type="video/mp4">
+            <a href="https://www.instagram.com/reel/Dfm1lHlMdDZ/">Watch the video on Instagram</a>
+          </video>
+          <script>
+            // Reduced motion requested: the video waits for the visitor to press play.
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              const video = document.querySelector(".shot video");
+              video.removeAttribute("autoplay");
+              video.pause();
+            }
+          </script>
+        </figure>
       </div>
 
-      <figure class="shot shot--fill">
-        <video controls autoplay muted loop playsinline poster="../assets/img/game-day.webp" width="720" height="1280" aria-label="Video from the last Game Day: rounds of Uno at the café">
-          <source src="../assets/video/game-day.mp4" type="video/mp4">
-          <a href="https://www.instagram.com/reel/Dfm1lHlMdDZ/">Watch the video on Instagram</a>
-        </video>
-        <script>
-          // Reduced motion requested: the video waits for the visitor to press play.
-          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            const video = document.querySelector(".shot video");
-            video.removeAttribute("autoplay");
-            video.pause();
-          }
-        </script>
-      </figure>
-    </div>
+      <!-- Sign-up: hidden until a date is set. Put the next Game Day's date in data-date
+           (YYYY-MM-DD). It shows until that day is over, then hides again.
+           Sign-ups go into the café's Google Form; see "Game Day sign-up" in README.md. -->
+      <section class="signup" id="sign-up" data-gameday data-gameday-dated data-date="" hidden>
+        <form class="form panel signup__form" action="https://docs.google.com/forms/d/e/1FAIpQLSdFgpBa4ZVBhKGTkwh_EkfSZuPkwlgiZUZSBycr945Vqp7hSw/formResponse" method="POST"
+              data-sending="Sending…"
+              data-sent="You're on the list for {date}. Your spot is confirmed once your e-transfer arrives. See you there!"
+              data-failed="Your sign-up didn't go through. Try again in a moment, or call us at 514 774-7310.">
+          <div class="signup__head">
+            <h2 class="display">Sign up: <span data-gameday-date></span></h2>
+            <p>$12 per person, taxes included, with a coffee.</p>
+          </div>
 
-    <!-- Sign-up: hidden until a date is set. Put the next Game Day's date in data-date
-         (YYYY-MM-DD). It shows until that day is over, then hides again.
-         Sign-ups go into the café's Google Form; see "Game Day sign-up" in README.md. -->
-    <section class="wrap signup" id="sign-up" data-gameday data-gameday-dated data-date="" hidden>
-      <form class="form panel signup__form" action="https://docs.google.com/forms/d/e/1FAIpQLSdFgpBa4ZVBhKGTkwh_EkfSZuPkwlgiZUZSBycr945Vqp7hSw/formResponse" method="POST"
-            data-sending="Sending…"
-            data-sent="You're on the list for {date}. Your spot is confirmed once your e-transfer arrives. See you there!"
-            data-failed="Your sign-up didn't go through. Try again in a moment, or call us at 514 774-7310.">
-        <div class="signup__head">
-          <h2 class="display">Sign up: <span data-gameday-date></span></h2>
-          <p>$12 per person, taxes included, with a coffee.</p>
-        </div>
+          <div class="field">
+            <label for="gd-names">Names of everyone coming</label>
+            <input id="gd-names" name="entry.807351314" type="text" autocomplete="off" required>
+            <p class="field__hint">Signing up a group? Put everyone's names here.</p>
+          </div>
 
-        <div class="field">
-          <label for="gd-names">Names of everyone coming</label>
-          <input id="gd-names" name="entry.807351314" type="text" autocomplete="off" required>
-          <p class="field__hint">Signing up a group? Put everyone's names here.</p>
-        </div>
-
-        <fieldset class="choices">
-          <legend>Which round?</legend>
-          <label><input type="radio" name="entry.782884780" value="1pm till 3pm" required> 1 pm to 3 pm</label>
-          <label><input type="radio" name="entry.782884780" value="3pm till 5pm"> 3 pm to 5 pm</label>
-        </fieldset>
-
-        <fieldset class="choices">
-          <legend>How did you hear about Game Day?</legend>
-          <label><input type="radio" name="entry.1734643515" value="Website" required> Our website</label>
-          <label><input type="radio" name="entry.1734643515" value="Friend"> A friend</label>
-          <label><input type="radio" name="entry.1734643515" value="Poster"> A poster</label>
-          <label><input type="radio" name="entry.1734643515" value="Instagram/TikTok"> Instagram or TikTok</label>
-        </fieldset>
-
-        <div class="signup__pay">
-          <p><strong>To confirm your spot,</strong> send $12 per person by Interac e-transfer to <a href="mailto:info@boxeoffice.com">info@boxeoffice.com</a>.</p>
           <fieldset class="choices">
-            <legend>Have you sent the e-transfer?</legend>
-            <label><input type="radio" name="entry.1278082015" value="Yes" required> Yes</label>
-            <label><input type="radio" name="entry.1278082015" value="No"> Not yet</label>
+            <legend>Which round?</legend>
+            <label><input type="radio" name="entry.782884780" value="1pm till 3pm" required> 1 pm to 3 pm</label>
+            <label><input type="radio" name="entry.782884780" value="3pm till 5pm"> 3 pm to 5 pm</label>
           </fieldset>
-        </div>
 
-        <p class="form__note">Your answers go to the café's sign-up sheet (Google Forms), and we use them only for Game Day.</p>
-        <button class="btn" type="submit">Save my spot</button>
-        <p class="form__status" data-form-status role="status" aria-live="polite"></p>
-      </form>
-    </section>
+          <fieldset class="choices">
+            <legend>How did you hear about Game Day?</legend>
+            <label><input type="radio" name="entry.1734643515" value="Website" required> Our website</label>
+            <label><input type="radio" name="entry.1734643515" value="Friend"> A friend</label>
+            <label><input type="radio" name="entry.1734643515" value="Poster"> A poster</label>
+            <label><input type="radio" name="entry.1734643515" value="Instagram/TikTok"> Instagram or TikTok</label>
+          </fieldset>
+
+          <div class="signup__pay">
+            <p><strong>To confirm your spot,</strong> send $12 per person by Interac e-transfer to <a href="mailto:info@boxeoffice.com">info@boxeoffice.com</a>.</p>
+            <fieldset class="choices">
+              <legend>Have you sent the e-transfer?</legend>
+              <label><input type="radio" name="entry.1278082015" value="Yes" required> Yes</label>
+              <label><input type="radio" name="entry.1278082015" value="No"> Not yet</label>
+            </fieldset>
+          </div>
+
+          <p class="form__note">Your answers go to the café's sign-up sheet (Google Forms), and we use them only for Game Day.</p>
+          <button class="btn" type="submit">Save my spot</button>
+          <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
   </main>
 
   <footer class="foot">
