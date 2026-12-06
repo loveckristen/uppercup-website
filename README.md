@@ -66,14 +66,15 @@ https://docs.google.com/spreadsheets/d/1eFyfJQlmutJQhUf9fmhrdWiRCvhEbf-HiITOfJO2
 1. In the café's Google account, run `tools/google-forms-setup.gs` (instructions at the top
    of the file: paste it into a new project at script.google.com, run `setup`, allow
    access). Set `SHARE_SHEET_BY_LINK = false` first: the sheet will hold customers' names.
-2. It prints the form's `formAction` and four field IDs. On both pages, put `formAction` in
-   the sign-up form's `action="…"` and replace the four `entry.NNN` names (below).
+2. It prints the form's `formAction` and five field IDs. On both pages, put `formAction` in
+   the sign-up form's `action="…"` and replace the five `entry.NNN` names (below).
 3. Send one test sign-up and check it appears in the sheet.
 4. For an email on every sign-up: in the form, Responses tab → ⋮ → "Get email
    notifications for new responses".
 
-(Or keep the café's existing "Game day" form: ask its owner to share its edit access and
-copy its field IDs from a pre-filled link.)
+(Or keep the café's existing "Game day" form: ask its owner to share its edit access, add a
+required short-answer question "How many people are coming?" at the top, and copy the field
+IDs from a pre-filled link. That form doesn't ask for a number of people yet.)
 
 **To open sign-ups for a new date**, on both pages:
 
@@ -87,7 +88,7 @@ Also, in the Google Form, update the description with the new date and clear or 
 previous Game Day's responses: the form doesn't record which date a sign-up is for.
 
 **If you edit the Google Form:** the website sends each answer to a field ID
-(`entry.807351314` names, `entry.782884780` time slot, `entry.1734643515` how they heard,
+(`entry.1021619245` number of people, `entry.807351314` names, `entry.782884780` time slot, `entry.1734643515` how they heard,
 `entry.1278082015` e-transfer) using the form's exact option text (for example
 `3pm till 5pm`). Renaming an option or changing the time slots in the form means updating
 the matching `value="…"` in both pages, or those sign-ups will be lost. Adding a new
